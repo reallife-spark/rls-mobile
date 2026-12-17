@@ -1,0 +1,1119 @@
+{
+  "common": {
+    "cancel": "取消",
+    "ok": "确定",
+    "error": "错误",
+    "delete": "删除",
+    "retry": "重试",
+    "save": "保存",
+    "close": "关闭",
+    "back": "返回",
+    "shareReport": "分享报告"
+  },
+  "settings": {
+    "sections": {
+      "security": "安全",
+      "notifications": "通知",
+      "appearance": "外观",
+      "privacy": "隐私",
+      "about": "关于",
+      "localAi": "本地 AI",
+      "session": "会话",
+      "admin": "管理",
+      "cockpit": "Cockpit"
+    },
+    "security": {
+      "biometricOpen": {
+        "label": "解锁时需要生物识别",
+        "descriptionEnabled": "使用 Face ID 或 Touch ID 解锁应用",
+        "descriptionUnavailable": "生物识别功能不可用"
+      },
+      "biometricSend": {
+        "label": "发送消息时需要生物识别",
+        "description": "发送消息前需要验证身份"
+      },
+      "lockNow": {
+        "label": "立即锁定应用",
+        "description": "重新打开时需要验证身份"
+      }
+    },
+    "notifications": {
+      "disabledNotice": "通知已在系统层面关闭。请在系统设置中启用通知以接收提醒。"
+    },
+    "appearance": {
+      "hideNativeHeader": {
+        "label": "隐藏原生标签页标题栏",
+        "description": "移除所有标签页顶部的标题栏，让驾驶舱栏与页面内容直达屏幕顶部。底部标签栏的标签保持不变。"
+      }
+    },
+    "privacy": {
+      "usageAnalytics": {
+        "label": "使用分析",
+        "description": "分享匿名使用分析，帮助改进 RLS Mobile。您分享的诊断报告也会发送至我们的支持收件箱。不包含代码或提示词内容。"
+      },
+      "privacyPolicy": {
+        "label": "隐私政策",
+        "description": "我们收集哪些数据及收集方式"
+      }
+    },
+    "about": {
+      "version": "版本",
+      "github": {
+        "label": "GitHub",
+        "description": "查看源代码"
+      },
+      "docs": {
+        "label": "文档",
+        "description": "离线阅读 RLS Mobile 帮助"
+      }
+    },
+    "documentation": {
+      "title": "文档",
+      "userTab": "使用 RLS Mobile",
+      "developerTab": "开发 RLS Mobile",
+      "searchPlaceholder": "搜索帮助",
+      "noResults": "没有匹配的帮助页面。",
+      "back": "所有主题",
+      "englishOnly": "帮助页面目前仅提供英文版本。"
+    },
+    "language": {
+      "label": "语言",
+      "title": "选择语言",
+      "system": "跟随系统",
+      "en": "English",
+      "zhHans": "简体中文",
+      "ru": "俄语"
+    },
+    "footer": {
+      "appName": "RLS Mobile",
+      "tagline": "随时随地连接您的 AI 编程助手"
+    },
+    "alerts": {
+      "privacyNotSavedTitle": "隐私设置未保存",
+      "privacyNotSavedMessage": "本次会话已关闭使用分析，但您的选择未能保存。请重试。",
+      "notificationsDisabledTitle": "通知已关闭",
+      "notificationsDisabledMessage": "请在设备设置中为 RLS Mobile 启用通知以接收提醒。"
+    },
+    "localAi": {
+      "connections": {
+        "label": "连接",
+        "none": "没有活动连接"
+      },
+      "workplaceContext": {
+        "label": "工作区上下文",
+        "description": "允许本地模型读取此工作区的指令、记忆和项目文件。"
+      },
+      "fullDeviceAccess": {
+        "label": "完整手机访问权限",
+        "description": "允许本地模型读取你在此手机上选择的文档和媒体。"
+      }
+    },
+    "session": {
+      "idleLogout": "闲置后退出",
+      "idleLogoutHint": "当前 {{window}}。正在运行的会话会在服务器上继续。",
+      "signOut": "立即退出",
+      "signOutHint": "仅此设备；智能体仍在服务器上运行。"
+    },
+    "cockpit": {
+      "idleSignedOut": "闲置一小时后已退出。请重新登录。",
+      "signIn": "登录 Cockpit",
+      "signInHint": "一次登录即可使用 OpenCode、Gitea 和 Collabora"
+    },
+    "admin": {
+      "addButton": "创建用户和服务",
+      "addUser": "添加用户",
+      "adminOnly": "此面板仅对 Cockpit 管理员开放。",
+      "back": "返回设置",
+      "backToUsers": "所有用户",
+      "creating": "创建中…",
+      "credentialsTitle": "一次性凭据",
+      "disable": "停用",
+      "displayName": "显示名称",
+      "email": "邮箱",
+      "enable": "启用",
+      "expired": "Cockpit 会话已过期",
+      "expiredHint": "点按以重新登录",
+      "offline": "已登录；守护进程当前无法访问",
+      "passwordLabel": "密码",
+      "permissionHint": "选择此服务的权限",
+      "permissionLegend": "为每个服务选择级别：none/off 会为此用户关闭该服务。",
+      "reset": "重置密码",
+      "signedIn": "已登录为 {{user}}",
+      "subtitle": "用户和服务",
+      "title": "管理",
+      "username": "用户名",
+      "users": "用户（{{count}}）"
+    },
+    "retrieval": {
+      "rag": {
+        "label": "检索 (RAG)",
+        "off": "关闭",
+        "offHint": "不搜索；模型仅根据缓存上下文或自身知识回答。",
+        "prefetch": "预取",
+        "prefetchHint": "每轮在第一个 token 前搜索一次。",
+        "agentic": "智能体",
+        "agenticHint": "在手机上同样是预取：设备端模型尚不能调用工具。",
+        "hybrid": "混合",
+        "hybridHint": "预取，桌面端还可调用工具。手机上为预取。"
+      },
+      "cag": {
+        "label": "缓存上下文 (CAG)",
+        "off": "关闭",
+        "offHint": "无缓存前缀；每轮从零开始。",
+        "spine": "主干",
+        "spineHint": "AGENTS、CONTEXT、MEMORY、PLAN 和 hot：稳定的仓库规则。",
+        "session": "会话",
+        "sessionHint": "今天的 hot、计划和记忆：当前工作状态。",
+        "docs": "文档",
+        "docsHint": "文档与仓库映射索引及术语表。",
+        "profile": "画像",
+        "profileHint": "使命、意图与写入规范：这份工作空间是为谁。"
+      },
+      "fusion": {
+        "label": "融合",
+        "fused": "融合",
+        "fusedHint": "一次性基于两层写出一个答案。",
+        "evidence": "证据",
+        "evidenceHint": "一个答案，每项断言保留引用。",
+        "dual": "双轨",
+        "dualHint": "仅缓存与仅检索的草稿合并为一个答案。",
+        "bothOnHint": "同时开启 RAG 与 CAG 以融合两层。"
+      },
+      "scope": {
+        "label": "检索范围",
+        "context": "上下文",
+        "contextHint": "仅活动仓库与本会话文件。",
+        "repos": "仓库",
+        "reposHint": "所有已配置的仓库根目录。",
+        "home": "Home",
+        "homeHint": "整个保管库与仓库：全部索引内容。"
+      },
+      "sources": {
+        "label": "来源",
+        "hint": "可选择一个或多个来源组合使用。",
+        "repo": {
+          "label": "仓库",
+          "description": "守护进程在已配置根目录中搜索；不可用时回退本地扫描。"
+        },
+        "home": {
+          "label": "Home 索引",
+          "description": "pgvector 索引：词法、图谱与语义排序。"
+        },
+        "device": {
+          "label": "设备",
+          "description": "为活动会话已加载到本手机的文件。"
+        }
+      }
+    }
+  },
+  "session": {
+    "status": {
+      "working": "处理中"
+    },
+    "titleFallback": "会话",
+    "toolbar": {
+      "auto": "自动"
+    },
+    "banners": {
+      "reconnecting": "正在重新连接…（第 {{attempt}} 次尝试）",
+      "lastError": "上次错误：{{error}}",
+      "connected": "已连接 ✓",
+      "reverted": "消息已撤回 — 重新发送以确认",
+      "undo": "撤销",
+      "dismiss": "忽略",
+      "errorNextAction": "请检查服务器连接，然后重新发送。"
+    },
+    "nav": {
+      "previous": "上一条",
+      "next": "下一条",
+      "latest": "最新",
+      "previousLabel": "上一条消息",
+      "nextLabel": "下一条消息",
+      "latestLabel": "最新消息",
+      "counter": "{{current}} / {{total}}",
+      "counterLabel": "第 {{current}} 条，共 {{total}} 条"
+    },
+    "sheet": {
+      "thinking": "思考过程",
+      "tool": "工具",
+      "input": "输入",
+      "result": "结果",
+      "error": "错误",
+      "file": "文件"
+    },
+    "skillNotice": "技能 · {{name}}",
+    "skillNoticeOpen": "查看 {{name}} 技能",
+    "empty": {
+      "title": "开始一段对话",
+      "hint": "输入 / 使用命令"
+    },
+    "loadingOlder": "正在加载更早的消息...",
+    "input": {
+      "placeholderListening": "正在聆听...",
+      "placeholderFollowUp": "发送后续消息...",
+      "placeholderDefault": "输入消息..."
+    },
+    "actions": {
+      "editMessage": "编辑消息",
+      "replace": "替换",
+      "selectText": "选择文本",
+      "copyAll": "复制全部",
+      "copy": "复制",
+      "copied": "已复制"
+    },
+    "alerts": {
+      "messageActionsTitle": "消息操作",
+      "notSupportedTitle": "不支持此操作",
+      "notSupportedMessage": "编辑已发送的消息需要更新的 opencode 服务器版本。请更新服务器后重试。",
+      "revertAuthFailedTitle": "身份验证失败",
+      "revertAuthFailedMessage": "您的服务器凭据被拒绝。请检查连接后重试。",
+      "editFailedTitle": "编辑失败",
+      "editFailedMessage": "无法撤回到该消息。请重试。",
+      "replaceDraftTitle": "替换草稿？",
+      "replaceDraftMessage": "输入框中有未发送的消息。编辑此消息将替换它。",
+      "cameraPermissionTitle": "需要权限",
+      "cameraPermissionMessage": "拍照需要相机访问权限。",
+      "emptyClipboardTitle": "剪贴板为空",
+      "emptyClipboardMessage": "剪贴板中没有文本或图片。",
+      "authRequiredTitle": "需要身份验证",
+      "authRequiredMessage": "发送消息需要生物识别验证。请重试。",
+      "sendFailedTitle": "消息未发送",
+      "sendFailedMessage": "无法发送您的消息。请检查连接后重试。",
+      "replyFailedTitle": "回复失败",
+      "replyFailedMessage": "无法发送您的回复。请重试。",
+      "rejectFailedTitle": "拒绝失败",
+      "rejectFailedMessage": "无法发送您的回复。请重试。",
+      "imageFailedTitle": "图片未添加",
+      "imageFailedMessage": "一张或多张图片无法处理。请尝试其他照片。",
+      "speechErrorTitle": "语音输入失败",
+      "speechErrorMessage": "无法使用语音输入。请检查麦克风权限后重试。"
+    }
+  },
+  "connection": {
+    "shared": {
+      "connectionType": "连接类型",
+      "types": {
+        "local": "本地",
+        "tunnel": "隧道",
+        "cloud": "云端"
+      },
+      "name": "名称",
+      "namePlaceholder": "我的服务器",
+      "serverUrl": "服务器地址",
+      "directoryOptional": "项目目录（可选）",
+      "authentication": "身份验证",
+      "username": "用户名",
+      "password": "密码",
+      "alerts": {
+        "enterName": "请输入连接名称",
+        "enterUrl": "请输入服务器地址",
+        "invalidUrlTitle": "地址无效",
+        "invalidUrlMessage": "请输入包含 http:// 或 https:// 的完整地址，例如 http://192.168.1.100:4096",
+        "connectionFailedTitle": "连接失败",
+        "unknownError": "未知错误",
+        "saveFailedTitle": "无法保存连接",
+        "saveFailedMessage": "连接测试成功，但保存失败，请重试。"
+      },
+      "usernameHint": "使用驾驶舱账号（能登录网页驾驶舱的那个）才能使用 Files、Graph 和 Terminal。普通 OpenCode 服务器使用 `opencode`。"
+    },
+    "add": {
+      "quick": {
+        "title": "连接到 OpenCode",
+        "subtitle": "输入您电脑的 IP 地址进行连接",
+        "ipAddressLabel": "IP 地址",
+        "nameOptionalLabel": "名称（可选）",
+        "namePlaceholder": "我的 Mac",
+        "passwordIfSetLabel": "密码（如服务器已设置）",
+        "passwordPlaceholder": "留空表示无密码",
+        "usernameHintPrefix": "用户名默认为 ",
+        "usernameHintMiddle": "。需要自定义用户名？请使用",
+        "usernameHintSuffix": "。",
+        "advancedOptionsLink": "高级选项",
+        "connectButton": "连接",
+        "helpTitle": "如何查找您的 IP 地址：",
+        "helpMacPrefix": "在您的 Mac 上运行：",
+        "helpWireGuardPrefix": "WireGuard 示例：",
+        "helpProtocolPrefix": "本地和 WireGuard 地址请使用 ",
+        "helpProtocolMiddle": "，除非已配置 TLS，此时请使用 ",
+        "helpProtocolSuffix": "。",
+        "helpRunningPrefix": "请确保 OpenCode 正在运行：",
+        "connectCardTitle": "OpenCode Connect",
+        "connectCardBadge": "即将上线",
+        "connectCardDesc": "将手机桥接到您的 opencode 服务器 — 无需配置隧道或防火墙。一键连接，随时随地。",
+        "advancedLink": "高级选项（隧道、云端、身份验证）"
+      },
+      "waitlist": {
+        "successText": "您已加入候补名单 — OpenCode Connect 准备就绪时我们会通过邮件通知您。",
+        "joinButton": "加入候补名单",
+        "alertTitle": "加入候补名单",
+        "queuedText": "已保存在此设备上 — 联网后我们会自动完成注册，你无需再做任何操作。",
+        "emailUsLink": "仍然无法注册？改为给我们发邮件",
+        "emailUsButton": "发送邮件",
+        "queueFailedMessage": "无法连接注册服务，也无法在此设备上保存你的请求。你可以改为给我们发邮件，我们会手动将你加入名单。",
+        "noMailAppMessage": "没有可用的邮件应用。请在 github.com/reallifespark/rls-mobile/issues 创建议题。"
+      },
+      "advanced": {
+        "backToQuick": "简易模式",
+        "urlHintPrefix": "本地/WireGuard 示例：",
+        "urlHintOr": " 或 ",
+        "urlHintUse": "。仅在已配置 TLS 时使用 ",
+        "urlHintSuffix": "。",
+        "directoryHint": "留空则使用服务器的当前目录，或指定一个路径以在其他文件夹中工作。",
+        "saveButton": "保存连接"
+      },
+      "alerts": {
+        "enterIp": "请输入您电脑的 IP 地址",
+        "connectionFailedMessage": "{{summary}}\n\n目标：{{target}}\n错误：{{error}}"
+      }
+    },
+    "edit": {
+      "notFound": "未找到该连接",
+      "directoryHint": "留空则使用服务器的当前目录。新会话将在此文件夹中创建。",
+      "passwordLabel": "密码（留空则保留原密码）",
+      "testButton": "测试连接",
+      "saveButton": "保存更改",
+      "deleteButton": "删除连接",
+      "alerts": {
+        "successTitle": "成功",
+        "successMessage": "连接成功！",
+        "connectionFailedMessage": "{{summary}}\n\n（{{detail}}）",
+        "noDetail": "无详细信息",
+        "deleteTitle": "删除连接",
+        "deleteMessage": "确定要删除 \"{{name}}\" 吗？"
+      }
+    }
+  },
+  "nav": {
+    "sessionsTab": "会话",
+    "connectionsTab": "连接",
+    "settingsTab": "设置",
+    "giteaTab": "Gitea",
+    "addConnectionTitle": "添加连接",
+    "editConnectionTitle": "编辑连接",
+    "cockpitTab": "驾驶舱",
+    "graphTab": "图谱",
+    "localAiTab": "本地 AI"
+  },
+  "connectionsList": {
+    "activeBadge": "当前使用",
+    "lastConnected": "上次连接：{{date}}",
+    "actionsAlert": {
+      "message": "您想执行什么操作？",
+      "edit": "编辑"
+    },
+    "empty": {
+      "title": "暂无连接",
+      "subtitle": "添加一个 OpenCode 服务器连接"
+    },
+    "header": "点击切换，长按查看更多选项",
+    "preferences": {
+      "title": "偏好设置",
+      "pageSizeLabel": "每页消息数",
+      "pageSizeHint": "打开会话时加载的消息数量。数值越小加载越快。"
+    }
+  },
+  "sessionsList": {
+    "untitledSession": "未命名会话",
+    "time": {
+      "justNow": "刚刚",
+      "minutesAgo": "{{count}} 分钟前",
+      "hoursAgo": "{{count}} 小时前",
+      "daysAgo": "{{count}} 天前"
+    },
+    "actions": {
+      "rename": "重命名"
+    },
+    "alerts": {
+      "renameFailedTitle": "重命名失败",
+      "renameFailedMessage": "无法重命名该会话。请重试。",
+      "deleteTitle": "删除会话",
+      "deleteMessage": "删除 \"{{title}}\"？",
+      "deleteFailedTitle": "删除失败",
+      "deleteFailedMessage": "无法删除该会话。请重试。",
+      "createFailedMessage": "创建会话失败。请检查网络连接后重试。"
+    },
+    "empty": {
+      "noConnectionTitle": "无连接",
+      "noConnectionSubtitle": "连接到运行 opencode serve 的电脑（同一网络或通过 WireGuard）以开始使用。",
+      "setupGuideLink": "如何设置服务器",
+      "addConnectionButton": "添加连接",
+      "tryDemoButton": "试用演示（无需服务器）",
+      "authFailedTitle": "身份验证失败",
+      "authFailedSubtitle": "{{name}} 拒绝了您的凭据。请检查用户名和密码后重新连接。",
+      "checkCredentialsButton": "检查凭据",
+      "noSessions": "暂无会话",
+      "cockpitAuthTitle": "需要 Cockpit 登录",
+      "cockpitAuthSubtitle": "此连接使用 Cockpit 会话。请登录 {{name}} 以继续。",
+      "cockpitSignInButton": "登录 Cockpit"
+    },
+    "newSessionModal": {
+      "title": "新建会话",
+      "currentProjectLabel": "当前项目",
+      "serverDefault": "服务器默认目录",
+      "recentProjectsLabel": "最近项目",
+      "serverProjectsLabel": "服务器项目",
+      "browseFoldersLabel": "浏览文件夹…",
+      "browseFoldersHint": "浏览服务器的文件系统",
+      "enterPathLabel": "手动输入路径",
+      "createInButton": "在 {{dir}} 中创建",
+      "createSessionButton": "创建会话",
+      "chooseDifferentDirectory": "选择其他目录"
+    },
+    "renameModal": {
+      "title": "重命名会话"
+    }
+  },
+  "notifications": {
+    "categories": {
+      "permissions": {
+        "label": "权限请求",
+        "description": "当工具需要批准才能继续时"
+      },
+      "questions": {
+        "label": "问题",
+        "description": "当助手需要您的输入时"
+      },
+      "completed": {
+        "label": "任务完成",
+        "description": "当会话处理完成时"
+      },
+      "errors": {
+        "label": "错误",
+        "description": "当会话遇到问题时"
+      },
+      "connection": {
+        "label": "连接",
+        "description": "当应用长时间失去连接时"
+      }
+    }
+  },
+  "errorBoundary": {
+    "title": "出现了一些问题",
+    "subtitle": "应用遇到了一个意外错误，已自动上报。您可以分享详细报告以帮助我们更快修复。",
+    "errorLabel": "错误",
+    "unknownError": "未知错误",
+    "stackLabel": "堆栈",
+    "componentLabel": "组件",
+    "shareButton": "分享报告",
+    "tryAgainButton": "重试"
+  },
+  "telemetryConsent": {
+    "title": "帮助改进 RLS Mobile？",
+    "body": "分享匿名使用分析，帮助我们更快地发现并修复问题。您分享的诊断报告也会发送至我们的支持收件箱。绝不包含代码、提示词或服务器地址。",
+    "bullets": {
+      "deviceInfo": "设备型号、系统版本、应用版本",
+      "usageEvents": "匿名使用事件（打开应用、连接尝试、发送消息）— 发送至 PostHog EU",
+      "noCode": "您的代码、提示词或聊天消息",
+      "noServerUrls": "服务器地址或身份验证令牌"
+    },
+    "privacyLink": "阅读完整隐私政策",
+    "declineA11yLabel": "不用了，拒绝使用分析",
+    "declineButton": "不用了",
+    "allowA11yLabel": "允许匿名使用分析",
+    "allowButton": "允许",
+    "footnote": "您可以随时在设置 → 隐私中更改此设置。"
+  },
+  "authGate": {
+    "title": "OpenCode 已锁定",
+    "subtitle": "请验证身份以访问您的会话",
+    "unlockButton": "解锁"
+  },
+  "chat": {
+    "permissionPrompt": {
+      "title": "需要权限",
+      "deny": "拒绝",
+      "always": "始终允许",
+      "allow": "允许"
+    },
+    "questionPrompt": {
+      "headerFallback": "问题",
+      "answerPlaceholder": "输入您的答案...",
+      "customAnswerLabel": "输入自定义答案",
+      "dismiss": "忽略",
+      "next": "下一个",
+      "submit": "提交"
+    },
+    "statusIndicator": {
+      "retrying": "正在重试（第 {{attempt}} 次）...",
+      "working": "处理中..."
+    },
+    "slashPopover": {
+      "customBadge": "命令"
+    },
+    "mentionPopover": {
+      "agents": "智能体",
+      "skills": "技能",
+      "files": "文件",
+      "loading": "正在加载技能...",
+      "unavailable": "技能不可用",
+      "searchingFiles": "正在搜索文件...",
+      "empty": "没有匹配项",
+      "manual": "手动",
+      "remove": "移除 {{name}}",
+      "more": "还有 {{count}} 个 — 输入以搜索",
+      "tier": {
+        "repo": "当前仓库",
+        "library": "技能库",
+        "builtin": "内置"
+      }
+    },
+    "modelPicker": {
+      "title": "选择模型",
+      "searchPlaceholder": "搜索模型..."
+    },
+    "variantPicker": {
+      "title": "推理强度",
+      "autoLabel": "自动",
+      "autoDescription": "使用模型默认推理强度",
+      "effort": {
+        "low": "速度更快，推理较简略",
+        "medium": "推理与速度均衡",
+        "high": "深入、详尽的推理"
+      }
+    },
+    "directorySwitcher": {
+      "title": "切换项目",
+      "serverDefaultLabel": "服务器默认",
+      "browseLabel": "浏览…",
+      "recentProjectsLabel": "最近项目",
+      "usesServerDir": "使用服务器的工作目录"
+    },
+    "directoryBrowserSheet": {
+      "noActiveConnection": "没有活动连接",
+      "listFailed": "无法列出目录",
+      "title": "浏览文件夹",
+      "jumpPlaceholder": "跳转到路径...",
+      "noSubfolders": "此处没有子文件夹",
+      "enterPathHint": "在上方输入路径以开始浏览",
+      "useFolderButton": "使用 {{folder}}",
+      "thisFolderFallback": "此文件夹"
+    },
+    "reasoningBlock": {
+      "label": "思考中"
+    },
+    "toolCallCard": {
+      "fallbackTitle": "工具",
+      "patternOnly": "模式：{{pattern}}",
+      "patternWithPath": "模式：{{pattern}}，路径：{{path}}"
+    },
+    "sessionInfo": {
+      "noUsageData": "暂无使用数据",
+      "loading": "加载中...",
+      "loadAllMessages": "加载全部消息",
+      "jumpToBeginning": "跳转到开头",
+      "pills": {
+        "in": "输入",
+        "out": "输出",
+        "think": "思考",
+        "cacheRead": "缓存读",
+        "cacheWrite": "缓存写"
+      },
+      "meta": {
+        "created": "创建于",
+        "updated": "更新于",
+        "messages": "消息数",
+        "changes": "变更",
+        "shared": "已分享",
+        "yes": "是"
+      },
+      "time": {
+        "justNow": "刚刚",
+        "minutesAgo": "{{count}} 分钟前",
+        "hoursAgo": "{{count}} 小时前",
+        "daysAgo": "{{count}} 天前"
+      }
+    },
+    "subagents": {
+      "title": "子代理",
+      "running": "运行中",
+      "done": "已完成",
+      "idle": "空闲",
+      "failed": "失败",
+      "none": "暂无子代理",
+      "loadError": "无法加载子代理",
+      "retry": "重试",
+      "summary": "{{count}} 个子代理 · {{detail}}"
+    }
+  },
+  "demo": {
+    "title": "演示",
+    "banner": "演示 — 示例对话，未连接服务器",
+    "ctaTitle": "喜欢这个体验吗？",
+    "ctaSubtitle": "这是一个脚本化的演示。连接您自己的 opencode 服务器即可真正体验。",
+    "connectButton": "连接您自己的服务器",
+    "setupGuideLink": "如何设置服务器",
+    "hostedCtaLink": "没有服务器？加入 OpenCode Connect 候补名单 — 托管，无需搭建"
+  },
+  "update": {
+    "available": "有可用更新",
+    "body": "版本 {{version}} 已发布，你当前使用的是 {{current}}。",
+    "action": "去获取",
+    "dismiss": "暂不",
+    "upToDate": "已是最新"
+  },
+  "cockpit": {
+    "title": "驾驶舱",
+    "panes": {
+      "files": "文件",
+      "graph": "图谱",
+      "workspace": "工作区",
+      "opencode": "OpenCode"
+    },
+    "files": {
+      "offline": "离线 · 示例目录树",
+      "live": "在线 · 守护进程",
+      "refresh": "刷新文件树",
+      "error": "实时目录树不可用：{{error}}",
+      "loading": "正在加载文件树…",
+      "truncated": "此文件夹文件过多，无法完整列出。请打开子文件夹缩小范围。",
+      "daemonUpdate": "守护进程需要更新后才能打开文件夹。",
+      "signInRequired": "浏览文件需要登录驾驶舱。登录后可查看完整目录树。"
+    },
+    "graph": {
+      "offline": "离线 · 示例图谱",
+      "outgoing": "出链",
+      "backlinks": "反向链接",
+      "stats": "{{nodes}} 个节点 · {{edges}} 条边",
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "style": "样式",
+      "recenter": "居中",
+      "labels": "标签",
+      "isolate": "隔离",
+      "repo": "仓库",
+      "hint": "拖动平移 · 双指缩放 · 点按节点",
+      "copyPath": "复制路径",
+      "copied": "已复制",
+      "capped": "动效最多 {{count}} 个节点",
+      "clustered": "{{nodes}}/{{total}} 个节点 · 按连接聚类",
+      "styleTitle": "图谱样式",
+      "scope": "范围",
+      "scopeGlobal": "全局",
+      "scopeRepo": "此仓库",
+      "resetScope": "重置范围",
+      "starmapSection": "星图",
+      "classicSection": "经典样式",
+      "palette": "调色板",
+      "paletteWayfinder": "Wayfinder",
+      "paletteToken": "Token",
+      "layout": "布局",
+      "layoutRank": "分层",
+      "layoutPhysics": "物理",
+      "density": "星点密度",
+      "motion": "动效",
+      "flow": "边流动",
+      "starLabels": "星图标签",
+      "classicLabels": "经典标签",
+      "mode": "模式",
+      "modeStarmap": "星图",
+      "mode3d": "3D",
+      "nodeColor": "节点颜色",
+      "selectedColor": "选中",
+      "mutedColor": "弱化",
+      "edgeColor": "边",
+      "edgeHighlight": "高亮边",
+      "labelColor": "标签颜色",
+      "background": "背景",
+      "nodeFill": "节点填充",
+      "border": "边框",
+      "nodeSize": "节点大小",
+      "edgeWidth": "边宽",
+      "labelSize": "标签大小",
+      "legend": "类型颜色",
+      "noData": "暂无图谱数据",
+      "daemon": "守护进程",
+      "refresh": "刷新图谱"
+    },
+    "workspace": {
+      "title": "工作区",
+      "phaseNotice": "Studio 编辑文件，终端是主机 shell，VM 是 noVNC，桌面是 Collabora。",
+      "studio": "Studio",
+      "terminal": "终端",
+      "vm": "虚拟机",
+      "desktop": "桌面",
+      "studioNotice": "Studio 文件编辑与前后差异将在后续阶段实现。",
+      "vmNotice": "VM 打开守护进程的 noVNC 沙箱。",
+      "desktopNotice": "桌面使用 Collabora 打开共享的 Word、Excel 和 PowerPoint 文档。",
+      "ready": "就绪"
+    },
+    "studio": {
+      "empty": "在“文件”中选择一个文件，将其绑定到 Studio",
+      "offline": "离线 · 需要守护进程支持文件操作",
+      "unsupported": "Studio 不支持此文件类型",
+      "loading": "正在加载文件…",
+      "live": "在线 · 文件由守护进程提供",
+      "dirty": "有未保存的修改",
+      "saving": "正在保存…",
+      "conflictTitle": "磁盘上的文件已更改",
+      "conflictMessage": "本地修改已保留。请选择要使用的版本。",
+      "reloadFromDisk": "从磁盘重新加载",
+      "keepLocal": "保留本地版本",
+      "diffTitle": "代理的改动",
+      "diffAccept": "接受",
+      "diffRevert": "还原",
+      "diffRefused": "请先保存或放弃你的修改，再查看差异",
+      "watcherDisconnected": "文件实时更新已断开",
+      "previewMarkdown": "Markdown 预览",
+      "previewHtmlSource": "HTML 源码 · 不执行脚本",
+      "previewSource": "源文件预览",
+      "browse": "浏览文件",
+      "context": {
+        "tab": "上下文",
+        "editorTab": "编辑器",
+        "title": "会话上下文",
+        "noSession": "无会话",
+        "observed": "{{count}} 个已观测",
+        "files": "{{count}} 个文件",
+        "folders": "{{count}} 个文件夹",
+        "bytes": "{{value}}",
+        "tokens": "{{value}} tokens",
+        "notice": "显示在模型上下文中观察到的文件（提示附件、工具/读取文件、推断的 precontext）。每个文件的精确 token 需要 tokenizer capability；OpenCode 会话总计仍为权威值。",
+        "loading": "正在加载会话上下文…",
+        "empty": "尚未观察到上下文文件。",
+        "exactUnavailable": "缺少精确 tokenizer",
+        "excluded": "已排除"
+      }
+    },
+    "voice": {
+      "mic": "开始语音输入",
+      "ready": "语音就绪",
+      "listening": "正在聆听",
+      "stop": "停止聆听",
+      "conversationOn": "对话模式：开",
+      "conversationOff": "对话模式：关",
+      "conversationHint": "免手持：说话、发送、听回复、再次聆听",
+      "paused": "已暂停"
+    },
+    "settings": {
+      "section": "驾驶舱与语音",
+      "daemonUrl": {
+        "label": "守护进程 URL",
+        "description": "用于 Files 和驾驶舱能力的受信任网络服务。"
+      },
+      "piperUrl": {
+        "label": "Piper URL",
+        "description": "可用的 /synthesize 工作进程；留空则使用系统语音。"
+      },
+      "voiceEnabled": {
+        "label": "朗读回复",
+        "description": "完成的助手回复只朗读一次；取消和出错的回复保持静默。"
+      },
+      "voiceLanguage": {
+        "label": "语音语言",
+        "description": "语音输入和输出使用的 BCP-47 标记。"
+      },
+      "voiceType": {
+        "label": "语音",
+        "description": "用于朗读回复的系统语音。Piper 合成仍使用其自身语音。",
+        "title": "选择语音",
+        "systemDefault": "系统默认",
+        "unavailable": "此设备上没有可用的系统语音。"
+      },
+      "voiceRate": {
+        "label": "语速",
+        "description": "系统语音的播放速度。1.0× 为正常速度。"
+      },
+      "voicePitch": {
+        "label": "音调",
+        "description": "系统语音的音调倍数。1.0 为自然音调。"
+      },
+      "conversationMode": {
+        "label": "对话模式",
+        "description": "免手持聊天：说话、发送、听回复、再次聆听。"
+      },
+      "displaySwitchMode": {
+        "label": "外接显示器",
+        "description": "仅在前台时将 React Native 界面切换到外接显示器。",
+        "ask": "每次询问",
+        "off": "关闭",
+        "alwaysWhenForeground": "前台时始终切换"
+      },
+      "export": "导出配置",
+      "reset": "重置为仓库默认值",
+      "trustNotice": "覆盖设置仅保存在本机。未经受信任网络决定，不要将 Piper 绑定到 loopback 之外。",
+      "conversationSilence": {
+        "label": "发送前静音等待",
+        "description": "停止说话后等待多久再发送本轮内容。"
+      },
+      "conversationListen": {
+        "label": "回复后的聆听窗口",
+        "description": "AI 说完后麦克风保持开启、等待你回答的时长。"
+      },
+      "conversationBubble": {
+        "label": "悬浮气泡",
+        "description": "可拖动的气泡，随你的声音和 AI 的回复变化。点按暂停，长按关闭。"
+      },
+      "overlayPermission": {
+        "label": "显示在其他应用上层",
+        "description": "悬浮气泡需要此权限才能显示在手机界面上方。",
+        "granted": "已授权",
+        "notGranted": "未授权"
+      }
+    },
+    "display": {
+      "promptTitle": "在外接显示器上打开？",
+      "promptMessage": "手机仍是控制器。同一个 React Native 界面会切换到外接显示器。",
+      "switch": "切换显示器",
+      "cancel": "取消",
+      "unavailable": "外接显示器不可用"
+    },
+    "library": {
+      "title": "会话",
+      "open": "打开会话库",
+      "close": "关闭会话库",
+      "empty": "此连接暂无会话",
+      "emptyHint": "打开“全部会话”或使用 /new 创建第一个会话。",
+      "browse": "全部会话",
+      "holdHint": "长按删除此会话",
+      "loading": "正在加载会话…",
+      "noConnection": "无连接"
+    },
+    "review": {
+      "title": "变更",
+      "chip": "变更 · {{count}}",
+      "chipEmpty": "变更",
+      "summary": "{{changes}} 项变更 · {{files}} 个文件",
+      "empty": "此会话没有变更",
+      "emptyHint": "智能体的编辑、写入和补丁会显示在这里。",
+      "limitation": "仅显示按工具的变更；回合、未提交和分支分组需要服务端差异支持。",
+      "writeLimitation": "整文件写入；工具输入不包含之前的内容。",
+      "patchLimitation": "按工具提供的原文显示统一补丁。",
+      "unknownFile": "未知文件",
+      "close": "关闭变更"
+    },
+    "fork": {
+      "unsupportedTitle": "无法创建分支",
+      "unsupportedMessage": "此服务器不支持会话分支。",
+      "failedTitle": "创建分支失败",
+      "failedMessage": "无法创建会话分支。"
+    },
+    "todos": {
+      "chip": "待办 · {{done}}/{{total}}",
+      "title": "待办"
+    },
+    "desktop": {
+      "live": "在线",
+      "offline": "Collabora 不可用",
+      "loading": "正在连接 Collabora…",
+      "retry": "重试",
+      "noConnection": "连接到 OpenCode 服务器以确定办公主机。",
+      "noDocument": "WOPI 清单中没有办公文档。",
+      "noEditor": "Collabora 发现结果没有文档编辑器。",
+      "ready": "就绪"
+    },
+    "terminal": {
+      "live": "在线",
+      "offline": "终端不可用",
+      "loading": "正在打开 shell…",
+      "retry": "重试",
+      "noConnection": "连接到 OpenCode 服务器以确定守护进程。",
+      "unavailable": "守护进程未提供 PTY 终端。",
+      "noRoot": "守护进程的仓库根目录尚不可用。"
+    },
+    "vm": {
+      "live": "在线",
+      "offline": "noVNC 不可用",
+      "loading": "正在启动桌面沙箱…",
+      "retry": "重试",
+      "noConnection": "连接到 OpenCode 服务器以确定桌面守护进程。",
+      "seat": "座位 {{seat}}",
+      "driverNone": "无驱动者",
+      "driverHuman": "你正在操作",
+      "driverAi": "AI 正在操作",
+      "humanPriority": "人工输入优先",
+      "noSandbox": "没有运行中的桌面沙箱。"
+    },
+    "conversation": {
+      "bubblePermissionTitle": "允许悬浮气泡",
+      "bubblePermissionMessage": "对话模式需要「显示在其他应用上层」权限。请在刚打开的系统页面中允许，然后返回应用。"
+    }
+  },
+  "localAi": {
+    "title": "本地 AI",
+    "subtitle": "在此手机上运行。提示和上下文不会离开设备。",
+    "status": {
+      "ready": "就绪",
+      "runtimeMissing": "缺少运行时",
+      "deviceUnknown": "未知设备",
+      "compute": "计算",
+      "computeValue": "默认 CPU · GPU 实验性 · 不使用 NPU",
+      "model": "所选模型",
+      "noModel": "无",
+      "runtimeHint": "此版本尚未包含 LiteRT-LM 运行时模块。你的选择会被保存，并在其加入后生效。",
+      "modelReady": "模型已就绪",
+      "noModelInstalled": "未安装模型"
+    },
+    "model": {
+      "section": "模型",
+      "recommended": "推荐",
+      "needsRam": "需要 {{gb}} GB 内存",
+      "unknownDevice": "设备内存未知",
+      "installed": "已安装",
+      "installedBytes": "磁盘占用 {{size}}"
+    },
+    "permissions": {
+      "section": "上下文与访问权限",
+      "workplaceContext": {
+        "label": "工作区上下文",
+        "description": "活动连接中的指令、记忆和项目文件。"
+      },
+      "fullDeviceAccess": {
+        "label": "完整手机访问权限",
+        "description": "你从此设备选择的文档和媒体。"
+      },
+      "connections": {
+        "label": "连接",
+        "none": "没有活动连接"
+      }
+    },
+    "context": {
+      "title": "会话上下文",
+      "section": "会话上下文",
+      "session": "会话",
+      "noSession": "未选择 OpenCode 会话",
+      "choose": "选择会话",
+      "chooseHint": "选择本地模型应读取其文件和对话的会话。",
+      "filesLabel": "{{count}} 个文件",
+      "budget": "约 {{tokens}} 个 token",
+      "excludedCount": "已排除 {{count}} 个",
+      "clearExclusions": "全部包含",
+      "notice": "点按文件可预览；未勾选的文件不会进入提示。",
+      "close": "关闭",
+      "previewTitle": "上下文文件",
+      "previewLoading": "正在加载文件…",
+      "previewEmpty": "文件为空。",
+      "previewUnavailable": "无法通过守护进程读取该文件。",
+      "footnote": "在推理时从工作区读取，并保留在本机。"
+    },
+    "footer": "模型目录参照 Google AI Edge Gallery；运行时基于 LiteRT-LM。",
+    "runtime": {
+      "activeBackend": "计算后端",
+      "storage": "可用空间",
+      "freeSpace": "剩余 {{size}}",
+      "freeSpaceUnknown": "未知",
+      "actions": "所选模型",
+      "load": "加载模型",
+      "loadHint": "预热引擎，让第一条回复更快。",
+      "openChat": "打开对话",
+      "openChatHint": "这台手机上的对话。",
+      "download": "下载",
+      "downloadHint": "通过 Wi-Fi 下载 {{size}}，中断后可续传。",
+      "downloading": "正在下载",
+      "downloaded": "{{name}} 已下载",
+      "import": "导入模型文件",
+      "importHint": "选择已有的 .litertlm 文件，无需账号。",
+      "imported": "{{name}} 已导入",
+      "delete": "删除模型",
+      "deleteConfirm": "从这台手机删除 {{name}}？",
+      "deleteHint": "释放模型权重占用的空间。",
+      "loadedOn": "已加载到 {{backend}}",
+      "backend": {
+        "gpu": "GPU（Adreno）",
+        "cpu": "CPU（回退）"
+      },
+      "retryGpu": "重试 GPU",
+      "retryGpuHint": "上次 GPU 驱动崩溃了。可以再试一次。",
+      "selfTest": "测试模型",
+      "selfTestHint": "发送一个短提示并显示回复。",
+      "selfTestPrompt": "用五个词打个招呼。",
+      "selfTestResult": "{{tokens}} 个令牌，用时 {{seconds}} 秒",
+      "section": "加速",
+      "useGpu": "使用 GPU（实验性）",
+      "useGpuDescription": "更快，但加载后 Adreno 驱动可能崩溃。CPU 是安全的默认选项。"
+    },
+    "chat": {
+      "title": "本地 AI 对话",
+      "placeholder": "向这台手机上的模型提问",
+      "empty": "还没有消息。对话只保留在本机。",
+      "loading": "正在加载模型…",
+      "notInstalled": "这台手机上还没有该模型，请先下载或导入。",
+      "notLoaded": "未加载",
+      "failed": "生成失败：{{message}}",
+      "tokens": "{{tokens}} 个令牌",
+      "systemInstruction": "你是一个完全运行在用户手机上的有用助手。",
+      "context": "上下文：{{files}} 个文件 · 约 {{tokens}} 个 token",
+      "contextUnavailable": "无工作区上下文",
+      "attachImage": "添加图片",
+      "camera": "相机",
+      "library": "相册",
+      "imageLabel": "图片",
+      "audioLabel": "音频 {{seconds}} 秒",
+      "microphoneDenied": "麦克风权限被拒绝。",
+      "steps": {
+        "cache": "正在读取缓存上下文…",
+        "search": "正在搜索…",
+        "merge": "正在合并两份草稿…"
+      },
+      "drafts": {
+        "show": "合并：两份草稿",
+        "hide": "合并：隐藏草稿",
+        "cache": "缓存",
+        "search": "搜索",
+        "abstained": "（未作答）"
+      }
+    },
+    "conversations": {
+      "title": "对话",
+      "newChat": "新对话",
+      "empty": "还没有对话",
+      "emptyHint": "开始一个，它会保存在这台手机上。",
+      "untitled": "未命名对话",
+      "messages": "{{count}} 条消息",
+      "delete": "删除对话",
+      "deleteConfirm": "删除这个对话？它将从本机移除。",
+      "now": "刚刚",
+      "minute": "{{count}} 分钟前",
+      "hour": "{{count}} 小时前",
+      "day": "{{count}} 天前"
+    }
+  },
+  "rls": {
+    "idle": {
+      "title": "闲置一小时后已退出",
+      "body": "服务器仍在继续工作。登录后可再次使用驾驶舱。",
+      "skip": "不登录驾驶舱继续"
+    },
+    "signIn": {
+      "title": "Cockpit 登录",
+      "heading": "登录 Cockpit",
+      "hint": "此账户可在此手机上打开 OpenCode、Gitea 和 Collabora。",
+      "username": "用户名",
+      "password": "密码",
+      "submit": "登录",
+      "failed": "登录失败。请检查用户名和密码。",
+      "noServer": "未配置 Cockpit 服务器。请先添加连接。",
+      "code": "6 位验证码",
+      "autofillHint": "如果自动填充插入了不同的用户名，请删除该保存项并手动输入 Cockpit 用户名。",
+      "retryIn": "{{seconds}} 秒后重试",
+      "errors": {
+        "invalid-credentials": "用户名或密码错误。",
+        "invalid-code": "验证码无效。请检查验证器或 PIN 后重试。",
+        "disabled": "该账户已被禁用。",
+        "rate-limited": "尝试次数过多。请在 {{seconds}} 秒后重试。",
+        "network": "无法连接 Cockpit。请检查 WireGuard 和网络。",
+        "server": "Cockpit 出错，请稍后重试。"
+      }
+    },
+    "totp": {
+      "signIn": "请重新登录以管理双因素认证。",
+      "code": "6 位验证码",
+      "disable": "停用",
+      "disableHint": "输入密码和当前验证码（或恢复码）以停用。",
+      "disabled": "双因素认证已停用。",
+      "enable": "启用",
+      "enabled": "已启用",
+      "enabledTitle": "双因素认证已启用",
+      "failed": "验证码无效；请检查设备时间。",
+      "heading": "双因素认证",
+      "hint": "将密钥添加到身份验证器应用，然后输入验证码以启用。",
+      "off": "未启用",
+      "password": "密码",
+      "recoveryHint": "请保存这些恢复码；每个仅可使用一次。",
+      "secret": "密钥",
+      "title": "双因素认证"
+    },
+    "gitea": {
+      "signIn": "登录 Cockpit 以打开代码托管。"
+    }
+  }
+}

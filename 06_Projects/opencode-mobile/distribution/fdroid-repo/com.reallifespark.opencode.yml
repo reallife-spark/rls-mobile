@@ -1,0 +1,21 @@
+Categories:
+- development
+License: MIT
+AuthorName: Real Life Spark
+WebSite: https://real-life.dev/guide/
+SourceCode: https://github.com/reallifespark/rls-mobile
+IssueTracker: https://github.com/reallifespark/rls-mobile/issues
+Summary: Client for your own self-hosted opencode server
+Description: |
+  RLS Mobile is a thin Android client for the opencode coding agent
+  (github.com/sst/opencode) running on your own machine or server. It speaks
+  the opencode HTTP and SSE API: stream a session live, approve tool calls,
+  browse diffs, and manage sessions from the phone. All model calls go through
+  your server with your own keys; nothing passes through ours.
+
+  No code, prompts or AI responses are collected. Optional anonymous usage
+  analytics are opt-in and can be switched off in Settings. Crash reporting is
+  not built in. Android only.
+
+  MIT licensed. Personal fork of the upstream OpenCode Mobile client by its
+  upstream authors; distributed through this self-hosted repository.

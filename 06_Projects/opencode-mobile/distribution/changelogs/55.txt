@@ -1,0 +1,4 @@
+v0.4.28 — Cockpit Files reaches every file
+
+• The Files pane now loads folders on demand instead of a capped snapshot, so deep files such as src/components are reachable and dot/build folders are visible.
+• Symlinked rows show their target, and a folder that fails to load offers a retry.

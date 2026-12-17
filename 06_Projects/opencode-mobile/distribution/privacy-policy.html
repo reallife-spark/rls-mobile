@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>RLS Mobile — Privacy Policy</title>
+<style>
+:root{color-scheme:light dark}
+body{max-width:46rem;margin:2rem auto;padding:0 1.25rem;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:#0f172a;background:#fff}
+@media (prefers-color-scheme:dark){body{color:#e2e8f0;background:#0f172a}a{color:#7dd3fc}}
+h1{font-size:1.6rem;margin:0 0 1rem}h2{font-size:1.15rem;margin:2rem 0 .5rem}
+blockquote{border-left:3px solid #64748b;margin:1rem 0;padding:.25rem 0 0 1rem;color:inherit;opacity:.9}
+pre.tbl{overflow-x:auto;font-size:.82rem;line-height:1.45;background:rgba(100,116,139,.12);padding:.75rem;border-radius:6px}
+hr{border:0;border-top:1px solid rgba(100,116,139,.35);margin:2rem 0}
+</style></head><body>
+<h1>RLS Mobile — Privacy Policy</h1>
+<p><strong>Effective date:</strong> 2026-12-13</p>
+<p><strong>App:</strong> RLS Mobile (`com.reallifespark.opencode`)</p>
+<p><strong>Operator:</strong> Real Life Spark (personal project, Germany)</p>
+<blockquote>t; <strong>Summary:</strong> RLS Mobile does not collect your code, prompts, AI responses, server URLs, or any</blockquote>
+<blockquote>t; chat content. All AI traffic goes directly from the app to your own opencode server. There is no</blockquote>
+<blockquote>t; crash-reporting SDK in the build. Anonymous usage analytics are <strong>opt-in</strong> and can be revoked at</blockquote>
+<blockquote>t; any time. A diagnostic report leaves your device only when you deliberately tap <strong>Share Report</strong>.</blockquote>
+<hr/>
+<h2>1. Who we are</h2>
+<p>RLS Mobile is a personal, non-commercial fork of the MIT-licensed OpenCode Mobile client. It is</p>
+<p>distributed as a self-hosted F-Droid repository and as a directly installable signed APK.</p>
+<ul>
+<li>Contact: https://github.com/reallifespark/rls-mobile/issues</li>
+<li>Source code: https://github.com/reallifespark/rls-mobile (MIT licence)</li>
+</ul>
+<hr/>
+<h2>2. Data we do not collect</h2>
+<p>We never collect, transmit to our servers, or share with third parties:</p>
+<ul>
+<li>Your code, files, or repository content</li>
+<li>Your prompts, chat messages, or AI responses</li>
+<li>Your opencode server URL, IP address, or hostname</li>
+<li>Authentication tokens, API keys, or credentials you enter</li>
+<li>Account information, names, location data, contacts, calendar data</li>
+<li>Photos, microphone recordings, or camera data — these go only to your own server, and only when</li>
+</ul>
+<p>  you attach them to a message</p>
+<p>All communication between the app and your AI coding agent travels directly between your device and</p>
+<p>your self-hosted opencode server. The operator of this app never sees that traffic.</p>
+<hr/>
+<h2>3. Crash reporting: not built in</h2>
+<p>This build contains <strong>no crash-reporting SDK</strong>. Crashes are rendered by a local error screen, and</p>
+<p>nothing about them is transmitted. The previous crash-reporting integration was removed with the</p>
+<p>re-identification of this app as RLS Mobile.</p>
+<hr/>
+<h2>4. Usage analytics (opt-in)</h2>
+<p>On first launch the app asks whether you want to share anonymous usage analytics. Until you say</p>
+<p><strong>Allow</strong>, no analytics SDK is initialised and no analytics event is sent.</p>
+<pre class="tbl">
+| What is sent | What is not sent |
+|---|---|
+| Event name (app opened, connection attempt, message sent) | Your code, prompts, or messages |
+| Coarse typed properties (booleans, enums, counts) | Server URLs, tokens, or file contents |
+| App version and platform | Device identifiers such as IMEI or advertising ID |
+</pre>
+<p>Analytics is delivered to a <strong>PostHog</strong> instance. The app has no analytics key compiled in by</p>
+<p>default: without a configured key the analytics module is a strict no-op.</p>
+<p>You can turn analytics off at any time in <strong>Settings → Privacy</strong>. When you revoke consent, the SDK</p>
+<p>is shut down and any buffered-but-unsent events are discarded without being transmitted.</p>
+<hr/>
+<h2>5. Diagnostic reports you choose to share</h2>
+<p>When a connection fails or the app hits an error, you may tap <strong>Share Report</strong>. That opens your</p>
+<p>device&#x27;s normal share sheet with a locally built report (logs, device info, app version).</p>
+<p>If — and only if — a support inbox is configured for the build and you have granted analytics</p>
+<p>consent, a copy of that report is also delivered to a <strong>Chatwoot</strong> inbox operated by the app owner.</p>
+<p>Host identification, server URLs, tokens and query parameters are redacted before the report is</p>
+<p>built. Sharing is always a deliberate action; nothing is sent in the background.</p>
+<hr/>
+<h2>6. Waitlist</h2>
+<p>The connection screen contains an optional waitlist form. In this build no waitlist endpoint is</p>
+<p>configured, so the form cannot submit anything: no email address leaves your device. If an endpoint</p>
+<p>is configured in a future build, this policy will be updated first.</p>
+<hr/>
+<h2>7. Permissions</h2>
+<pre class="tbl">
+| Permission | Why |
+|---|---|
+| Internet | Talk to your own opencode server |
+| Microphone / speech recognition | Dictate prompts, only while you hold the dictation control |
+| Camera / photos | Attach images to a message, only when you pick one |
+| Biometric | Unlock the app; the check happens on-device |
+| Notifications | Tell you a session needs attention |
+</pre>
+<hr/>
+<h2>8. Storage and retention</h2>
+<p>Credentials and consent state are stored on-device in the operating system&#x27;s secure storage</p>
+<p>(Android Keystore-backed). Analysts events, when enabled, are retained per the PostHog instance&#x27;s</p>
+<p>own retention settings. Shared support reports are retained until the related conversation is</p>
+<p>resolved and purged periodically afterwards.</p>
+<p>Uninstalling the app removes all locally stored data.</p>
+<hr/>
+<h2>9. Your choices</h2>
+<ul>
+<li><strong>Analytics:</strong> toggle in <strong>Settings → Privacy</strong>; revoking stops all transmission.</li>
+<li><strong>Deletion:</strong> open an issue at https://github.com/reallifespark/rls-mobile/issues and any</li>
+</ul>
+<p>  analytics or support-report data attributable to your device will be deleted.</p>
+<ul>
+<li><strong>Uninstall:</strong> removes all on-device data.</li>
+</ul>
+<hr/>
+<h2>10. Changes</h2>
+<p>Material changes to this policy will be recorded in this file&#x27;s git history and noted in the release</p>
+<p>notes for the version that introduces them.</p>
+<hr/>
+<h2>11. No tracking beyond the above</h2>
+<p>There is no advertising SDK, no attribution SDK, no fingerprinting, and no data sale or rental. The</p>
+<p>only network destinations the app contacts by default are the opencode server you configure and,</p>
+<p>if you opt in, the analytics endpoint.</p>
+</body></html>

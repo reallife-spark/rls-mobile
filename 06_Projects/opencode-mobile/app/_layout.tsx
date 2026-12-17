@@ -1,0 +1,357 @@
+import { useEffect, useRef, useState } from "react"
+import { Stack, router, usePathname, type Href } from "expo-router"
+import { StatusBar } from "expo-status-bar"
+import { useColorScheme, View, ActivityIndicator, AppState, Linking } from "react-native"
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
+import { GestureHandlerRootView } from "react-native-gesture-handler"
+import { BottomSheetModalProvider } from "@gorhom/bottom-sheet"
+import { I18nextProvider, useTranslation } from "react-i18next"
+import i18n from "../src/lib/i18n/config"
+import { useAuth } from "../src/stores/auth"
+import { useConnections } from "../src/stores/connections"
+import { useEvents } from "../src/stores/events"
+import { useCatalog } from "../src/stores/catalog"
+import { useSettings } from "../src/stores/settings"
+import { useGraphStyle } from "../src/stores/graph-style"
+import { useLocalAi } from "../src/stores/local-ai"
+import { AuthGate } from "../src/components/AuthGate"
+import { ErrorBoundary } from "../src/components/ErrorBoundary"
+import { HeaderBackButton } from "../src/components/HeaderBackButton"
+import { TelemetryConsentModal } from "../src/components/TelemetryConsentModal"
+import * as notifications from "../src/lib/notifications"
+import { loadTelemetryConsent, setTelemetryConsent } from "../src/lib/telemetry"
+import { initAnalytics, trackAppOpened } from "../src/lib/analytics"
+import { flushPendingSignups } from "../src/lib/waitlist-queue-storage"
+import { consumeLastRoute, saveLastRoute } from "../src/lib/last-route"
+import { installSessionFetch, loadSession } from "../src/rls/session"
+import { useIdleLogout } from "../src/lib/cockpit/use-idle-logout"
+
+const queryClient = new QueryClient()
+
+function RootLayout() {
+  const colorScheme = useColorScheme()
+  const isDark = colorScheme === "dark"
+  const { t } = useTranslation()
+
+  const { initialize: initAuth, isLoading: authLoading, isAuthenticated } = useAuth()
+  const { loadConnections, isLoading: connectionsLoading, client } = useConnections()
+  const sseStarted = useRef(false)
+  const notifPermissionRequested = useRef(false)
+
+  // Device-local idle policy: drops the session after the configured window
+  // without touching server-side work.
+  useIdleLogout()
+
+  // Telemetry consent state: null = loading, 'unknown' = show modal, else decided
+  const [consentState, setConsentState] = useState<"loading" | "unknown" | "decided">("loading")
+
+  useEffect(() => {
+    // The cockpit session authenticates the daemon calls; install the header
+    // splice and restore a saved session before the first request.
+    installSessionFetch()
+    void loadSession()
+    initAuth()
+    loadConnections()
+    useSettings.getState().load()
+    void useGraphStyle.getState().load()
+    void useLocalAi.getState().load()
+
+    // Connect notification preferences to the notification module
+    notifications.configure(() => useSettings.getState().notifications)
+
+    // Navigate to session when user taps a notification. Connection-drop
+    // notifications carry no sessionId (they aren't about a session) — route
+    // to the home tab instead of "/session/" (an empty, dead-end route).
+    const unsubNotifications = notifications.onTap((data) => {
+      if (data.sessionId) router.push(`/session/${data.sessionId}`)
+      else router.push("/cockpit")
+    })
+
+    // Load telemetry consent — initialise analytics only if previously granted
+    loadTelemetryConsent()
+      .then((state) => {
+        if (state === "granted") {
+          initAnalytics()
+          trackAppOpened()
+          setConsentState("decided")
+        } else if (state === "denied") {
+          setConsentState("decided")
+        } else {
+          setConsentState("unknown")
+        }
+      })
+      .catch(() => {
+        // SecureStore unavailable — show modal so user can decide
+        setConsentState("unknown")
+      })
+
+    return unsubNotifications
+  }, [])
+
+  // Re-arm the biometric app-lock when the app leaves the foreground. Without
+  // this, "Require Biometric to Open" is bypassable: authenticate() sets
+  // isAuthenticated=true once at cold start and nothing ever resets it, so the
+  // app stays unlocked for the whole JS-process lifetime — anyone with brief
+  // physical access can reopen a backgrounded app straight into session
+  // history and connection details. lock() flips isAuthenticated back to false
+  // so AuthGate shows the lock screen (and re-prompts) on next foreground.
+  // Fire on "background" only (not the transient "inactive" that the biometric
+  // prompt / app switcher / control center produce) to avoid spurious re-locks.
+  useEffect(() => {
+    const sub = AppState.addEventListener("change", (next) => {
+      if (next === "background" && useAuth.getState().settings.requireBiometric) {
+        useAuth.getState().lock()
+      }
+    })
+    return () => sub.remove()
+  }, [])
+
+  // Retry any waitlist signup that couldn't reach the server when the user
+  // tapped Join (AGE-87). Runs at cold start and on every foreground, which is
+  // the cheapest reliable proxy for "connectivity may have come back" — it is a
+  // no-op (single storage read, no network) when the queue is empty, and it
+  // replaces the old silent mailto: fallback that lost 20 of 21 signups.
+  useEffect(() => {
+    const flush = () => {
+      void flushPendingSignups()
+        .then((outcome) => {
+          if (outcome.synced.length > 0) {
+          }
+        })
+        .catch(() => {
+          // Best effort: the entry stays queued for the next foreground.
+        })
+    }
+    flush()
+    const sub = AppState.addEventListener("change", (next) => {
+      if (next === "active") flush()
+    })
+    return () => sub.remove()
+  }, [])
+
+  // Android freezes JS timers and usually drops the SSE socket while the app
+  // sits in the background (Doze/app standby), and the server may close idle
+  // streams too. On return to foreground, re-establish the stream immediately
+  // instead of waiting out the reconnect backoff (whose timers were frozen),
+  // and resync messages/permissions missed while away. reconnectNow() is
+  // idempotent, so an "active" fired by a transient "inactive" (biometric
+  // prompt, app switcher) is harmless.
+  useEffect(() => {
+    const sub = AppState.addEventListener("change", (next) => {
+      if (next === "active" && sseStarted.current) {
+        useEvents.getState().reconnectNow()
+      }
+    })
+    return () => sub.remove()
+  }, [])
+
+  // Connect/disconnect SSE and load catalog when client changes
+  useEffect(() => {
+    if (client && !sseStarted.current) {
+      sseStarted.current = true
+      useEvents.getState().connect()
+      useCatalog.getState().load()
+      // Request OS notification permission once we have a live connection —
+      // the in-context moment the user will start running agent tasks they'll
+      // want to be pinged about. Previously this was only ever requested when
+      // a user manually toggled a notification switch off→on in Settings; since
+      // most categories default on, that path never fired for typical users
+      // and send() silently no-op'd on every notification (permission stayed
+      // "undetermined"). setup() is idempotent — it won't re-prompt once the
+      // OS has a decision — so the ref just avoids redundant calls per session.
+      if (!notifPermissionRequested.current) {
+        notifPermissionRequested.current = true
+        void notifications.setup()
+      }
+    } else if (!client && sseStarted.current) {
+      sseStarted.current = false
+      useEvents.getState().disconnect()
+    }
+    return () => {
+      if (sseStarted.current) {
+        sseStarted.current = false
+        useEvents.getState().disconnect()
+      }
+    }
+  }, [client])
+
+  // Remember where the user was. Android recreates the activity when the
+  // screen turns off/on or after the OS reclaims memory, and Expo Router then
+  // starts at "/" -> "/cockpit"; without this, a user reading a Local AI answer
+  // comes back to the cockpit instead.
+  const pathname = usePathname()
+  useEffect(() => {
+    void saveLastRoute(pathname)
+  }, [pathname])
+
+  const restoreAttempted = useRef(false)
+  const isLoading = authLoading || connectionsLoading || consentState === "loading"
+  useEffect(() => {
+    if (restoreAttempted.current || isLoading || !isAuthenticated) return
+    restoreAttempted.current = true
+    void (async () => {
+      // A deep link is an explicit destination; never override it.
+      const initial = await Linking.getInitialURL().catch(() => null)
+      if (initial) return
+      const saved = await consumeLastRoute()
+      // Push, not replace: the tab shell stays underneath, so a restored
+      // screen keeps a real parent and the native back gesture still works.
+      if (saved && saved !== pathname) router.push(saved as Href)
+    })()
+  }, [isAuthenticated, isLoading, pathname])
+
+  if (isLoading) {
+    return (
+      <View
+        style={{
+          flex: 1,
+          justifyContent: "center",
+          alignItems: "center",
+          backgroundColor: isDark ? "#0a0a0a" : "#ffffff",
+        }}
+      >
+        <ActivityIndicator size="large" color={isDark ? "#ffffff" : "#0a0a0a"} />
+      </View>
+    )
+  }
+
+  return (
+    <ErrorBoundary>
+      <I18nextProvider i18n={i18n}>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <BottomSheetModalProvider>
+          <QueryClientProvider client={queryClient}>
+            <AuthGate>
+            <Stack
+              screenOptions={{
+                headerStyle: {
+                  backgroundColor: isDark ? "#0a0a0a" : "#ffffff",
+                },
+                headerTintColor: isDark ? "#ffffff" : "#0a0a0a",
+                contentStyle: {
+                  backgroundColor: isDark ? "#0a0a0a" : "#ffffff",
+                },
+              }}
+            >
+              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+              <Stack.Screen name="index" options={{ headerShown: false }} />
+              <Stack.Screen
+                name="sessions"
+                options={{
+                  title: t("nav.sessionsTab"),
+                  presentation: "card",
+                }}
+              />
+              <Stack.Screen
+                name="session/[id]"
+                options={{
+                  title: t("session.titleFallback"),
+                  presentation: "card",
+                }}
+              />
+              <Stack.Screen
+                name="connection/add"
+                options={{
+                  title: t("nav.addConnectionTitle"),
+                  presentation: "modal",
+                }}
+              />
+              <Stack.Screen
+                name="connection/[id]"
+                options={{
+                  title: t("nav.editConnectionTitle"),
+                  presentation: "modal",
+                }}
+              />
+              <Stack.Screen
+                name="settings/connections"
+                options={{
+                  title: t("nav.connectionsTab"),
+                  presentation: "card",
+                }}
+              />
+              <Stack.Screen
+                name="settings/documentation"
+                options={{
+                  title: t("settings.documentation.title"),
+                  presentation: "card",
+                }}
+              />
+              <Stack.Screen
+                name="rls/admin"
+                options={{
+                  title: t("settings.admin.title"),
+                  presentation: "card",
+                }}
+              />
+              <Stack.Screen
+                name="rls/totp"
+                options={{
+                  title: t("rls.totp.title"),
+                  presentation: "card",
+                }}
+              />
+              <Stack.Screen
+                name="rls/signin"
+                options={{
+                  title: t("rls.signIn.title"),
+                  presentation: "modal",
+                }}
+              />
+              <Stack.Screen
+                name="local-ai/index"
+                options={{
+                  title: t("localAi.conversations.title"),
+                  presentation: "card",
+                  headerBackVisible: false,
+                  headerLeft: ({ tintColor }) => (
+                    <HeaderBackButton tintColor={tintColor} fallback="/(tabs)/local-ai" />
+                  ),
+                }}
+              />
+              <Stack.Screen
+                name="local-ai/chat"
+                options={{
+                  title: t("localAi.chat.title"),
+                  presentation: "card",
+                  headerBackVisible: false,
+                  headerLeft: ({ tintColor }) => (
+                    <HeaderBackButton tintColor={tintColor} fallback="/local-ai" />
+                  ),
+                }}
+              />
+              <Stack.Screen
+                name="local-ai/context"
+                options={{
+                  title: t("localAi.context.title"),
+                  presentation: "card",
+                  headerBackVisible: false,
+                  headerLeft: ({ tintColor }) => (
+                    <HeaderBackButton tintColor={tintColor} fallback="/(tabs)/local-ai" />
+                  ),
+                }}
+              />
+            </Stack>
+              <StatusBar style={isDark ? "light" : "dark"} />
+            </AuthGate>
+          </QueryClientProvider>
+        </BottomSheetModalProvider>
+      </GestureHandlerRootView>
+      {/* Telemetry consent modal — shown once on first launch */}
+      <TelemetryConsentModal
+        visible={consentState === "unknown"}
+        onAllow={async () => {
+          await setTelemetryConsent(true)
+          setConsentState("decided")
+        }}
+        onDecline={async () => {
+          await setTelemetryConsent(false)
+          setConsentState("decided")
+        }}
+      />
+      </I18nextProvider>
+    </ErrorBoundary>
+  )
+}
+
+export default RootLayout

@@ -1,0 +1,18 @@
+# Architecture decision records
+
+- [0001 — Import upstream OpenCode Mobile with provenance](0001-import-upstream-opencode-mobile.md)
+- [0002 — Phase-one cockpit, spoken output and external display](0002-phase-one-cockpit-voice-display.md)
+- [0003 — Phase 2 Studio file binding](0003-phase2-studio-file-binding.md)
+- [ADR 0004: Cockpit OpenCode leaf — full session surface, library, review overlay and capability-gated actions](0004-cockpit-opencode-leaf.md)
+- [ADR 0005: Graph tab, hidden Sessions route and compact chat chrome](0005-graph-tab-and-session-route.md)
+- [ADR 0006: Connections moves into Settings and Local AI takes the tab](0006-connections-into-settings-and-local-ai-tab.md)
+- [ADR 0006: Lazy Files tree with per-folder daemon listing](0006-lazy-files-tree.md)
+- [ADR 0007: Local AI runs on an owned LiteRT-LM module, GPU first, no NPU](0007-local-ai-runtime.md)
+- [ADR 0008: The local model receives the active session's workspace context](0008-local-ai-workplace-context.md)
+- [ADR 0009: The phone signs in as the cockpit user, and carries the admin panel](0009-cockpit-session-and-admin.md)
+- [ADR 0010: Session lifecycle — TOTP on, one-hour idle sign-out, server work continues](0010-session-lifecycle-totp-and-idle.md)
+- [ADR 0011: Cockpit workspaces — Desktop is Collabora, VM is noVNC](0011-cockpit-workspace-surfaces.md)
+- [ADR 0012: Login outcomes and session security](0012-login-outcomes-and-session-security.md)
+- [ADR 0013: `@` mentions and discovered skills in the composer](0013-skill-and-file-mentions.md)
+- [0014 — Re-identify the app as RLS Mobile with its own signing key](0014-reidentify-as-rls-mobile.md)
+- [ADR 0015: RAG + CAG retrieval layers for the local chat](0015-rag-cag-retrieval.md)

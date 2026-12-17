@@ -1,0 +1,4 @@
+# The imported upstream working tree is preserved verbatim. Upstream files contain
+# CRLF batch scripts and trailing spaces that predate this unit; keep them intact
+# and exclude that tree from git diff --check whitespace enforcement.
+06_Projects/opencode-mobile/** -whitespace

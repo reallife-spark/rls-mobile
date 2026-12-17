@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>RLS Mobile — Setup Guide</title>
+<style>
+:root{color-scheme:light dark}
+body{max-width:46rem;margin:2rem auto;padding:0 1.25rem;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:#0f172a;background:#fff}
+@media (prefers-color-scheme:dark){body{color:#e2e8f0;background:#0f172a}a{color:#7dd3fc}}
+h1{font-size:1.6rem;margin:0 0 1rem}h2{font-size:1.15rem;margin:2rem 0 .5rem}
+pre{overflow-x:auto;font-size:.86rem;line-height:1.5;background:rgba(100,116,139,.14);padding:.8rem;border-radius:6px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+hr{border:0;border-top:1px solid rgba(100,116,139,.35);margin:2rem 0}
+</style></head><body>
+<h1>RLS Mobile — Setup Guide</h1>
+<p>RLS Mobile is a thin Android client for the <a href="https://github.com/sst/opencode">opencode</a> CLI
+running on your own machine or server. It ships no backend and needs no account: point it at your server
+and connect.</p>
+
+<h2>1. Start opencode in server mode</h2>
+<p>On the machine that will run your coding sessions:</p>
+<pre><code>npm install -g opencode-ai
+OPENCODE_SERVER_PASSWORD=yourpassword opencode serve --hostname 0.0.0.0 --port 4096</code></pre>
+<p>If you reach the machine through a tunnel (Cloudflare Tunnel, Tailscale) or a private network, use that
+address instead of a LAN IP.</p>
+
+<h2>2. Install RLS Mobile</h2>
+<p>Either add the self-hosted F-Droid repo in any F-Droid client — <strong>Settings → Repositories → +</strong>
+— and paste:</p>
+<pre><code>https://real-life.dev/fdroid/repo</code></pre>
+<p>or install the signed APK from the
+<a href="https://github.com/reallifespark/rls-mobile/releases/latest">releases page</a>.</p>
+
+<h2>3. Add a connection</h2>
+<p>Open the app and tap <strong>Add Connection</strong>:</p>
+<ul>
+<li><strong>IP Address / port</strong> — your machine's address and the port from step 1, e.g.
+<code>192.168.1.100</code> and <code>4096</code>.</li>
+<li><strong>Password</strong> — the value of <code>OPENCODE_SERVER_PASSWORD</code>, if you set one.</li>
+<li><strong>Username</strong> — defaults to <code>opencode</code>; open <em>Advanced options</em> to change it.</li>
+</ul>
+<p>Tap <strong>Connect</strong>. The session list from your server appears once the connection is active.</p>
+
+<h2>4. Cockpit features (optional)</h2>
+<p>Files, Graph, the cockpit sign-in and the Gitea/office tabs need an <em>rls-ui</em> daemon endpoint. Open
+<strong>Settings → Cockpit &amp; voice</strong>, set the <strong>Daemon URL</strong> (for example
+<code>http://192.168.1.100:8788</code>), then <strong>Settings → Cockpit → Sign in to cockpit</strong> with your
+cockpit account. One sign-in covers the daemon, Gitea and Collabora.</p>
+
+<h2>Try it without a server</h2>
+<p>On an empty session list, tap <strong>Try a demo</strong>. It replays a scripted coding session through
+the real chat, diff and permission UI, offline, in about 30 seconds.</p>
+
+<hr/>
+<p>Privacy: <a href="https://real-life.dev/privacy/">real-life.dev/privacy</a> ·
+Source: <a href="https://github.com/reallifespark/rls-mobile">reallifespark/rls-mobile</a> (MIT, based on the
+upstream OpenCode Mobile client).</p>
+</body></html>

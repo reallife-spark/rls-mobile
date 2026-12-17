@@ -1,0 +1,13 @@
+{
+  "name": "conversation-overlay",
+  "version": "1.0.0",
+  "private": true,
+  "install": {
+    "exclude": []
+  },
+  "autolinking": {
+    "buildFromSource": [
+      ".*"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+RLS Mobile is a thin client for the opencode CLI (github.com/sst/opencode) running on your own machine or server. It speaks the opencode HTTP + SSE API, so the coding session on your workstation is reachable from your phone. All model calls go through your server: your keys, your code, your infrastructure. Nothing passes through ours.
+
+• Stream a session live and watch diffs land
+• Approve tool calls and steer the agent from the phone
+• Session list, subagents, and file diffs that scroll without choking
+• Works over LAN, Tailscale or a Cloudflare Tunnel
+• No account: point it at your own server URL and connect
+
+Install opencode on any machine (npm install -g opencode-ai), run `opencode serve`, then paste the server URL into the app.
+
+No code, prompts or AI responses are collected. Anonymous usage analytics are opt-in and can be turned off at any time in Settings; crash reporting is not built in. Android only.
+
+MIT licensed. Based on the OpenCode Mobile client by its upstream authors; this is a personal fork distributed through this repo's own APK channel.

@@ -1,0 +1,1119 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "ok": "OK",
+    "error": "Error",
+    "delete": "Delete",
+    "retry": "Retry",
+    "save": "Save",
+    "close": "Close",
+    "back": "Back",
+    "shareReport": "Share report"
+  },
+  "settings": {
+    "sections": {
+      "security": "Security",
+      "notifications": "Notifications",
+      "appearance": "Appearance",
+      "privacy": "Privacy",
+      "about": "About",
+      "localAi": "Local AI",
+      "admin": "Admin",
+      "cockpit": "Cockpit",
+      "session": "Session"
+    },
+    "security": {
+      "biometricOpen": {
+        "label": "Require Biometric to Open",
+        "descriptionEnabled": "Use Face ID or Touch ID to unlock the app",
+        "descriptionUnavailable": "Biometric authentication not available"
+      },
+      "biometricSend": {
+        "label": "Require Biometric to Send",
+        "description": "Authenticate before sending messages"
+      },
+      "lockNow": {
+        "label": "Lock App Now",
+        "description": "Require authentication to reopen"
+      }
+    },
+    "notifications": {
+      "disabledNotice": "Notifications are disabled at the system level. Enable them in Settings to receive alerts."
+    },
+    "appearance": {
+      "hideNativeHeader": {
+        "label": "Hide native tab header",
+        "description": "Removes the top title bar on every tab so the cockpit bar and screen content reach the top edge. Tab labels stay in the bottom bar."
+      }
+    },
+    "privacy": {
+      "usageAnalytics": {
+        "label": "Usage Analytics",
+        "description": "Share anonymous usage analytics to help improve RLS Mobile. Diagnostic reports you share are also delivered to our support inbox. No code or prompts are included."
+      },
+      "privacyPolicy": {
+        "label": "Privacy Policy",
+        "description": "What data we collect and how"
+      }
+    },
+    "about": {
+      "version": "Version",
+      "github": {
+        "label": "GitHub",
+        "description": "View source code"
+      },
+      "docs": {
+        "label": "Documentation",
+        "description": "Read the RLS Mobile help offline"
+      }
+    },
+    "documentation": {
+      "title": "Documentation",
+      "userTab": "Using RLS Mobile",
+      "developerTab": "Developing RLS Mobile",
+      "searchPlaceholder": "Search help",
+      "noResults": "No help pages match your search.",
+      "back": "All topics",
+      "englishOnly": "Help pages are currently available in English."
+    },
+    "language": {
+      "label": "Language",
+      "title": "Choose Language",
+      "system": "System Default",
+      "en": "English",
+      "zhHans": "Simplified Chinese",
+      "ru": "Russian"
+    },
+    "footer": {
+      "appName": "RLS Mobile",
+      "tagline": "Connect to your AI coding assistant from anywhere"
+    },
+    "alerts": {
+      "privacyNotSavedTitle": "Privacy Setting Not Saved",
+      "privacyNotSavedMessage": "Analytics is off for this session, but your choice could not be saved. Please try again.",
+      "notificationsDisabledTitle": "Notifications Disabled",
+      "notificationsDisabledMessage": "Enable notifications for RLS Mobile in your device settings to receive alerts."
+    },
+    "localAi": {
+      "connections": {
+        "label": "Connections",
+        "none": "No active connection"
+      },
+      "workplaceContext": {
+        "label": "Workplace Context",
+        "description": "Let the local model read this workspace's instruction, memory and project files."
+      },
+      "fullDeviceAccess": {
+        "label": "Full phone access",
+        "description": "Let the local model read documents and media you pick from this phone."
+      }
+    },
+    "admin": {
+      "title": "Admin",
+      "addUser": "Add user",
+      "username": "username",
+      "displayName": "display name",
+      "email": "email",
+      "addButton": "Create user and services",
+      "creating": "Creating…",
+      "users": "Users ({{count}})",
+      "enable": "Enable",
+      "disable": "Disable",
+      "reset": "Reset password",
+      "credentialsTitle": "One-time credentials",
+      "passwordLabel": "Password",
+      "permissionHint": "Choose the permission for this service",
+      "adminOnly": "This panel is available to cockpit admins only.",
+      "back": "Back to settings",
+      "subtitle": "Users and services",
+      "signedIn": "Signed in as {{user}}",
+      "offline": "Signed in; the daemon is unreachable right now",
+      "expired": "Cockpit session expired",
+      "expiredHint": "Tap to sign in again",
+      "backToUsers": "All users",
+      "permissionLegend": "Pick a level per service: none/off removes that service for this user."
+    },
+    "cockpit": {
+      "signIn": "Sign in to cockpit",
+      "signInHint": "One login for OpenCode, Gitea and Collabora",
+      "idleSignedOut": "Signed out after 1 hour idle. Sign in to continue."
+    },
+    "session": {
+      "idleLogout": "Sign out when idle",
+      "idleLogoutHint": "Currently {{window}}. Running sessions keep going on the server.",
+      "signOut": "Sign out now",
+      "signOutHint": "This device only; agents keep running on the server."
+    },
+    "retrieval": {
+      "rag": {
+        "label": "Retrieval (RAG)",
+        "off": "Off",
+        "offHint": "No search; the model answers from the cached context or its own knowledge.",
+        "prefetch": "Prefetch",
+        "prefetchHint": "Search once per turn, before the first token.",
+        "agentic": "Agentic",
+        "agenticHint": "On the phone this prefetches too: the on-device model cannot call tools yet.",
+        "hybrid": "Hybrid",
+        "hybridHint": "Prefetch plus, on the desktop, tool calls. On the phone: prefetch."
+      },
+      "cag": {
+        "label": "Cached context (CAG)",
+        "off": "Off",
+        "offHint": "No cached prefix; every turn starts cold.",
+        "spine": "Spine",
+        "spineHint": "AGENTS, CONTEXT, MEMORY, PLAN and hot: the stable repo rules.",
+        "session": "Session",
+        "sessionHint": "Today’s hot, plan and memory: the live working state.",
+        "docs": "Docs",
+        "docsHint": "Docs and repo-map indexes plus the glossary.",
+        "profile": "Profile",
+        "profileHint": "Mission, intent and write discipline: who the workspace is for."
+      },
+      "fusion": {
+        "label": "Fusion",
+        "fused": "Fused",
+        "fusedHint": "One answer written over both layers at once.",
+        "evidence": "Evidence",
+        "evidenceHint": "One answer, every claim keeps its citation.",
+        "dual": "Dual",
+        "dualHint": "Cache-only and search-only drafts merged into one answer.",
+        "bothOnHint": "Turn RAG and CAG both on to meld the two layers."
+      },
+      "scope": {
+        "label": "Retrieval scope",
+        "context": "Context",
+        "contextHint": "Only the active repo and this session’s files.",
+        "repos": "Repos",
+        "reposHint": "Every configured repo root.",
+        "home": "Home",
+        "homeHint": "The whole vault and the repos: everything indexed."
+      },
+      "sources": {
+        "label": "Sources",
+        "hint": "Pick one or more sources to combine.",
+        "repo": {
+          "label": "Repos",
+          "description": "Daemon search across the configured roots; falls back to a local scan."
+        },
+        "home": {
+          "label": "Home index",
+          "description": "The pgvector index: lexical, graph and semantic ranking."
+        },
+        "device": {
+          "label": "Device",
+          "description": "Files already loaded on this phone for the active session."
+        }
+      }
+    }
+  },
+  "session": {
+    "status": {
+      "working": "Working"
+    },
+    "titleFallback": "Session",
+    "toolbar": {
+      "auto": "Auto"
+    },
+    "banners": {
+      "reconnecting": "Reconnecting… (attempt {{attempt}})",
+      "lastError": "Last error: {{error}}",
+      "connected": "Connected ✓",
+      "reverted": "Message reverted — resend to confirm",
+      "undo": "Undo",
+      "dismiss": "Dismiss",
+      "errorNextAction": "Check the server connection, then resend."
+    },
+    "nav": {
+      "previous": "Previous",
+      "next": "Next",
+      "latest": "Latest",
+      "previousLabel": "Previous message",
+      "nextLabel": "Next message",
+      "latestLabel": "Latest message",
+      "counter": "{{current}} / {{total}}",
+      "counterLabel": "Message {{current}} of {{total}}"
+    },
+    "sheet": {
+      "thinking": "Thinking",
+      "tool": "Tool",
+      "input": "Input",
+      "result": "Result",
+      "error": "Error",
+      "file": "File"
+    },
+    "skillNotice": "Skill · {{name}}",
+    "skillNoticeOpen": "Show the {{name}} skill",
+    "empty": {
+      "title": "Start a conversation",
+      "hint": "Type / for commands"
+    },
+    "loadingOlder": "Loading older messages...",
+    "input": {
+      "placeholderListening": "Listening...",
+      "placeholderFollowUp": "Send a follow-up...",
+      "placeholderDefault": "Type a message..."
+    },
+    "actions": {
+      "editMessage": "Edit message",
+      "replace": "Replace",
+      "selectText": "Select text",
+      "copyAll": "Copy all",
+      "copy": "Copy",
+      "copied": "Copied"
+    },
+    "alerts": {
+      "messageActionsTitle": "Message actions",
+      "notSupportedTitle": "Not supported",
+      "notSupportedMessage": "Editing sent messages needs a newer opencode server. Please update the server and try again.",
+      "revertAuthFailedTitle": "Authentication failed",
+      "revertAuthFailedMessage": "Your server credentials were rejected. Check your connection and try again.",
+      "editFailedTitle": "Edit failed",
+      "editFailedMessage": "Could not revert to this message. Please try again.",
+      "replaceDraftTitle": "Replace draft?",
+      "replaceDraftMessage": "You have an unsent message in the composer. Editing this message will replace it.",
+      "cameraPermissionTitle": "Permission needed",
+      "cameraPermissionMessage": "Camera access is required to take photos.",
+      "emptyClipboardTitle": "Empty clipboard",
+      "emptyClipboardMessage": "Clipboard does not contain text or an image.",
+      "authRequiredTitle": "Authentication required",
+      "authRequiredMessage": "Biometric authentication is required to send. Please try again.",
+      "sendFailedTitle": "Message not sent",
+      "sendFailedMessage": "Could not send your message. Check your connection and try again.",
+      "replyFailedTitle": "Reply Failed",
+      "replyFailedMessage": "Could not send your response. Please try again.",
+      "rejectFailedTitle": "Reject Failed",
+      "rejectFailedMessage": "Could not send your response. Please try again.",
+      "imageFailedTitle": "Image not attached",
+      "imageFailedMessage": "One or more images could not be processed. Please try a different photo.",
+      "speechErrorTitle": "Voice input failed",
+      "speechErrorMessage": "Could not use voice input. Check your microphone permission and try again."
+    }
+  },
+  "connection": {
+    "shared": {
+      "connectionType": "Connection Type",
+      "types": {
+        "local": "Local",
+        "tunnel": "Tunnel",
+        "cloud": "Cloud"
+      },
+      "name": "Name",
+      "namePlaceholder": "My Server",
+      "serverUrl": "Server URL",
+      "directoryOptional": "Project Directory (Optional)",
+      "authentication": "Authentication",
+      "username": "Username",
+      "password": "Password",
+      "alerts": {
+        "enterName": "Please enter a connection name",
+        "enterUrl": "Please enter a server URL",
+        "invalidUrlTitle": "Invalid URL",
+        "invalidUrlMessage": "Enter a full URL including http:// or https://, e.g. http://192.168.1.100:4096",
+        "connectionFailedTitle": "Connection Failed",
+        "unknownError": "Unknown error",
+        "saveFailedTitle": "Couldn't Save Connection",
+        "saveFailedMessage": "The connection test succeeded, but saving it failed. Please try again."
+      },
+      "usernameHint": "Use the cockpit account (for example the one that opens the web cockpit) to unlock Files, Graph and Terminal. A plain OpenCode server wants `opencode`."
+    },
+    "add": {
+      "quick": {
+        "title": "Connect to OpenCode",
+        "subtitle": "Enter your computer's IP address to connect",
+        "ipAddressLabel": "IP Address",
+        "nameOptionalLabel": "Name (optional)",
+        "namePlaceholder": "My Mac",
+        "passwordIfSetLabel": "Password (if set on server)",
+        "passwordPlaceholder": "Leave empty if none",
+        "usernameHintPrefix": "Username defaults to ",
+        "usernameHintMiddle": ". Custom username? Use ",
+        "usernameHintSuffix": ".",
+        "advancedOptionsLink": "Advanced options",
+        "connectButton": "Connect",
+        "helpTitle": "How to find your IP:",
+        "helpMacPrefix": "On your Mac, run:",
+        "helpWireGuardPrefix": "WireGuard examples:",
+        "helpProtocolPrefix": "Use ",
+        "helpProtocolMiddle": " for local and WireGuard addresses unless TLS is configured, then use ",
+        "helpProtocolSuffix": ".",
+        "helpRunningPrefix": "Make sure OpenCode is running:",
+        "connectCardTitle": "OpenCode Connect",
+        "connectCardBadge": "Coming Soon",
+        "connectCardDesc": "Bridge your phone to your opencode server — no tunnel setup, no firewall config. One-tap connect from anywhere.",
+        "advancedLink": "Advanced options (tunnels, cloud, auth)"
+      },
+      "waitlist": {
+        "successText": "You're on the list — we'll email you when OpenCode Connect is ready.",
+        "joinButton": "Join Waitlist",
+        "alertTitle": "Join Waitlist",
+        "queuedText": "Saved on this device — we'll finish signing you up as soon as you're back online. You don't have to do anything.",
+        "emailUsLink": "Still not working? Email us instead",
+        "emailUsButton": "Email us",
+        "queueFailedMessage": "We couldn't reach the signup service or save your request on this device. You can email us instead and we'll add you by hand.",
+        "noMailAppMessage": "No email app is available. Please open an issue at github.com/reallifespark/rls-mobile/issues."
+      },
+      "advanced": {
+        "backToQuick": "Simple mode",
+        "urlHintPrefix": "Local/WireGuard examples: ",
+        "urlHintOr": " or ",
+        "urlHintUse": ". Use ",
+        "urlHintSuffix": " only when TLS is configured.",
+        "directoryHint": "Leave empty to use the server's current directory, or specify a path to work in a different folder.",
+        "saveButton": "Save Connection"
+      },
+      "alerts": {
+        "enterIp": "Please enter your computer's IP address",
+        "connectionFailedMessage": "{{summary}}\n\nTarget: {{target}}\nError: {{error}}"
+      }
+    },
+    "edit": {
+      "notFound": "Connection not found",
+      "directoryHint": "Leave empty to use the server's current directory. Sessions will be created in this folder.",
+      "passwordLabel": "Password (leave empty to keep existing)",
+      "testButton": "Test Connection",
+      "saveButton": "Save Changes",
+      "deleteButton": "Delete Connection",
+      "alerts": {
+        "successTitle": "Success",
+        "successMessage": "Connection successful!",
+        "connectionFailedMessage": "{{summary}}\n\n({{detail}})",
+        "noDetail": "no detail",
+        "deleteTitle": "Delete Connection",
+        "deleteMessage": "Are you sure you want to delete \"{{name}}\"?"
+      }
+    }
+  },
+  "nav": {
+    "cockpitTab": "Cockpit",
+    "graphTab": "Graph",
+    "sessionsTab": "Sessions",
+    "connectionsTab": "Connections",
+    "settingsTab": "Settings",
+    "giteaTab": "Gitea",
+    "addConnectionTitle": "Add Connection",
+    "editConnectionTitle": "Edit Connection",
+    "localAiTab": "Local AI"
+  },
+  "connectionsList": {
+    "activeBadge": "Active",
+    "lastConnected": "Last connected: {{date}}",
+    "actionsAlert": {
+      "message": "What would you like to do?",
+      "edit": "Edit"
+    },
+    "empty": {
+      "title": "No Connections",
+      "subtitle": "Add a connection to your OpenCode server"
+    },
+    "header": "Tap to switch, long press for options",
+    "preferences": {
+      "title": "Preferences",
+      "pageSizeLabel": "Messages per page",
+      "pageSizeHint": "How many messages to load when opening a session. Lower = faster."
+    }
+  },
+  "sessionsList": {
+    "untitledSession": "Untitled Session",
+    "time": {
+      "justNow": "Just now",
+      "minutesAgo": "{{count}}m ago",
+      "hoursAgo": "{{count}}h ago",
+      "daysAgo": "{{count}}d ago"
+    },
+    "actions": {
+      "rename": "Rename"
+    },
+    "alerts": {
+      "renameFailedTitle": "Rename failed",
+      "renameFailedMessage": "Could not rename the session. Please try again.",
+      "deleteTitle": "Delete Session",
+      "deleteMessage": "Delete \"{{title}}\"?",
+      "deleteFailedTitle": "Delete failed",
+      "deleteFailedMessage": "Could not delete the session. Please try again.",
+      "createFailedMessage": "Failed to create session. Check your connection and try again."
+    },
+    "empty": {
+      "noConnectionTitle": "No Connection",
+      "noConnectionSubtitle": "Connect to a computer running opencode serve on your network or via WireGuard to get started.",
+      "setupGuideLink": "How to set up a server",
+      "addConnectionButton": "Add Connection",
+      "tryDemoButton": "Try a demo (no server needed)",
+      "authFailedTitle": "Authentication Failed",
+      "authFailedSubtitle": "{{name}} rejected your credentials. Check the username and password to reconnect.",
+      "checkCredentialsButton": "Check Credentials",
+      "noSessions": "No sessions yet",
+      "cockpitAuthTitle": "Cockpit sign-in needed",
+      "cockpitAuthSubtitle": "This connection uses the cockpit session. Sign in to {{name}} to continue.",
+      "cockpitSignInButton": "Sign in to cockpit"
+    },
+    "newSessionModal": {
+      "title": "New Session",
+      "currentProjectLabel": "Current Project",
+      "serverDefault": "Server default",
+      "recentProjectsLabel": "Recent Projects",
+      "serverProjectsLabel": "Server Projects",
+      "browseFoldersLabel": "Browse Folders…",
+      "browseFoldersHint": "Explore the server's filesystem",
+      "enterPathLabel": "Enter Path Manually",
+      "createInButton": "Create in {{dir}}",
+      "createSessionButton": "Create Session",
+      "chooseDifferentDirectory": "Choose a different directory"
+    },
+    "renameModal": {
+      "title": "Rename Session"
+    }
+  },
+  "notifications": {
+    "categories": {
+      "permissions": {
+        "label": "Permission Requests",
+        "description": "When a tool needs approval to proceed"
+      },
+      "questions": {
+        "label": "Questions",
+        "description": "When the assistant needs your input"
+      },
+      "completed": {
+        "label": "Task Completed",
+        "description": "When a session finishes processing"
+      },
+      "errors": {
+        "label": "Errors",
+        "description": "When a session encounters a problem"
+      },
+      "connection": {
+        "label": "Connection",
+        "description": "When the app loses connection for an extended period"
+      }
+    }
+  },
+  "errorBoundary": {
+    "title": "Something went wrong",
+    "subtitle": "The app hit an unexpected error. It has been reported automatically. You can share a detailed report to help us fix it faster.",
+    "errorLabel": "Error",
+    "unknownError": "Unknown error",
+    "stackLabel": "Stack",
+    "componentLabel": "Component",
+    "shareButton": "Share Report",
+    "tryAgainButton": "Try Again"
+  },
+  "telemetryConsent": {
+    "title": "Help improve RLS Mobile?",
+    "body": "Share anonymous usage analytics to help us find and fix bugs faster. Diagnostic reports you share are also delivered to our support inbox. No code, prompts, or server addresses are ever included.",
+    "bullets": {
+      "deviceInfo": "Device model, OS version, app version",
+      "usageEvents": "Anonymous usage events (app opened, connection attempts, messages sent) — sent to PostHog EU",
+      "noCode": "Your code, prompts, or chat messages",
+      "noServerUrls": "Server URLs or authentication tokens"
+    },
+    "privacyLink": "Read our full privacy policy",
+    "declineA11yLabel": "No thanks, decline usage analytics",
+    "declineButton": "No thanks",
+    "allowA11yLabel": "Allow anonymous usage analytics",
+    "allowButton": "Allow",
+    "footnote": "You can change this at any time in Settings → Privacy."
+  },
+  "authGate": {
+    "title": "OpenCode Locked",
+    "subtitle": "Authenticate to access your sessions",
+    "unlockButton": "Unlock"
+  },
+  "chat": {
+    "permissionPrompt": {
+      "title": "Permission Required",
+      "deny": "Deny",
+      "always": "Always",
+      "allow": "Allow"
+    },
+    "questionPrompt": {
+      "headerFallback": "Question",
+      "answerPlaceholder": "Type your answer...",
+      "customAnswerLabel": "Type your own answer",
+      "dismiss": "Dismiss",
+      "next": "Next",
+      "submit": "Submit"
+    },
+    "statusIndicator": {
+      "retrying": "Retrying (attempt {{attempt}})...",
+      "working": "Working..."
+    },
+    "slashPopover": {
+      "customBadge": "cmd"
+    },
+    "mentionPopover": {
+      "agents": "Agents",
+      "skills": "Skills",
+      "files": "Files",
+      "loading": "Loading skills...",
+      "unavailable": "Skills unavailable",
+      "searchingFiles": "Searching files...",
+      "empty": "No matches",
+      "manual": "manual",
+      "remove": "Remove {{name}}",
+      "more": "{{count}} more — type to search",
+      "tier": {
+        "repo": "This repo",
+        "library": "Library",
+        "builtin": "Built-in"
+      }
+    },
+    "modelPicker": {
+      "title": "Select Model",
+      "searchPlaceholder": "Search models..."
+    },
+    "variantPicker": {
+      "title": "Reasoning Effort",
+      "autoLabel": "Auto",
+      "autoDescription": "Use model default reasoning",
+      "effort": {
+        "low": "Faster, less thorough reasoning",
+        "medium": "Balanced reasoning and speed",
+        "high": "Deep, thorough reasoning"
+      }
+    },
+    "directorySwitcher": {
+      "title": "Switch Project",
+      "serverDefaultLabel": "Server Default",
+      "browseLabel": "Browse…",
+      "recentProjectsLabel": "Recent Projects",
+      "usesServerDir": "Uses server's working directory"
+    },
+    "directoryBrowserSheet": {
+      "noActiveConnection": "No active connection",
+      "listFailed": "Failed to list directory",
+      "title": "Browse Folders",
+      "jumpPlaceholder": "Jump to path...",
+      "noSubfolders": "No subfolders here",
+      "enterPathHint": "Enter a path above to start browsing",
+      "useFolderButton": "Use {{folder}}",
+      "thisFolderFallback": "this folder"
+    },
+    "reasoningBlock": {
+      "label": "Thinking"
+    },
+    "toolCallCard": {
+      "fallbackTitle": "Tool",
+      "patternOnly": "Pattern: {{pattern}}",
+      "patternWithPath": "Pattern: {{pattern}} in {{path}}"
+    },
+    "sessionInfo": {
+      "noUsageData": "No usage data yet",
+      "loading": "Loading...",
+      "loadAllMessages": "Load all messages",
+      "jumpToBeginning": "Jump to beginning",
+      "pills": {
+        "in": "In",
+        "out": "Out",
+        "think": "Think",
+        "cacheRead": "Cache R",
+        "cacheWrite": "Cache W"
+      },
+      "meta": {
+        "created": "Created",
+        "updated": "Updated",
+        "messages": "Messages",
+        "changes": "Changes",
+        "shared": "Shared",
+        "yes": "Yes"
+      },
+      "time": {
+        "justNow": "just now",
+        "minutesAgo": "{{count}}m ago",
+        "hoursAgo": "{{count}}h ago",
+        "daysAgo": "{{count}}d ago"
+      }
+    },
+    "subagents": {
+      "title": "Subagents",
+      "running": "Running",
+      "done": "Done",
+      "idle": "Idle",
+      "failed": "Failed",
+      "none": "No subagents yet",
+      "loadError": "Couldn't load subagents",
+      "retry": "Retry",
+      "summary": "{{count}} subagents · {{detail}}"
+    }
+  },
+  "demo": {
+    "title": "Demo",
+    "banner": "Demo — sample conversation, no server connected",
+    "ctaTitle": "Like what you see?",
+    "ctaSubtitle": "This was a scripted demo. Connect your own opencode server to do this for real.",
+    "connectButton": "Connect your own server",
+    "setupGuideLink": "How to set up a server",
+    "hostedCtaLink": "No server? Join the OpenCode Connect waitlist — hosted, no setup"
+  },
+  "update": {
+    "available": "Update available",
+    "body": "Version {{version}} is out. You're on {{current}}.",
+    "action": "Get it",
+    "dismiss": "Not now",
+    "upToDate": "Up to date"
+  },
+  "cockpit": {
+    "title": "Cockpit",
+    "panes": {
+      "files": "Files",
+      "graph": "Graph",
+      "workspace": "Workspace",
+      "opencode": "OpenCode"
+    },
+    "files": {
+      "offline": "offline · mock tree",
+      "live": "live · daemon",
+      "refresh": "Refresh file tree",
+      "error": "Live tree unavailable: {{error}}",
+      "loading": "Loading file tree…",
+      "truncated": "This folder is too large to list completely. Open a subfolder to narrow it down.",
+      "daemonUpdate": "The daemon needs an update before folders can be opened.",
+      "signInRequired": "Files need a cockpit sign-in. Sign in to browse the whole tree."
+    },
+    "graph": {
+      "offline": "offline · mock graph",
+      "outgoing": "Outgoing links",
+      "backlinks": "Backlinks",
+      "stats": "{{nodes}} nodes · {{edges}} edges",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "style": "Style",
+      "recenter": "Recenter",
+      "labels": "Labels",
+      "isolate": "Isolate",
+      "repo": "Repo",
+      "hint": "Drag to pan · Pinch to zoom · Tap a node",
+      "copyPath": "Copy path",
+      "copied": "Copied",
+      "capped": "Motion limited to {{count}} nodes",
+      "clustered": "{{nodes}} of {{total}} nodes · clustered by links",
+      "styleTitle": "Graph style",
+      "scope": "Scope",
+      "scopeGlobal": "Global",
+      "scopeRepo": "This repo",
+      "resetScope": "Reset scope",
+      "starmapSection": "Star map",
+      "classicSection": "Classic style",
+      "palette": "Palette",
+      "paletteWayfinder": "Wayfinder",
+      "paletteToken": "Token",
+      "layout": "Layout",
+      "layoutRank": "Rank",
+      "layoutPhysics": "Physics",
+      "density": "Star density",
+      "motion": "Motion",
+      "flow": "Edge flow",
+      "starLabels": "Star labels",
+      "classicLabels": "Classic labels",
+      "mode": "Mode",
+      "modeStarmap": "Starmap",
+      "mode3d": "3D",
+      "nodeColor": "Node colour",
+      "selectedColor": "Selected",
+      "mutedColor": "Muted",
+      "edgeColor": "Edges",
+      "edgeHighlight": "Highlighted edge",
+      "labelColor": "Label colour",
+      "background": "Background",
+      "nodeFill": "Node fill",
+      "border": "Borders",
+      "nodeSize": "Node size",
+      "edgeWidth": "Edge width",
+      "labelSize": "Label size",
+      "legend": "Type colours",
+      "noData": "No graph data",
+      "daemon": "daemon",
+      "refresh": "Refresh graph"
+    },
+    "workspace": {
+      "title": "Workspace",
+      "phaseNotice": "Studio edits files, Terminal is the host shell, VM is noVNC and Desktop is Collabora.",
+      "studio": "Studio",
+      "terminal": "Terminal",
+      "vm": "VM",
+      "desktop": "Desktop",
+      "studioNotice": "Studio file edit and before/after diffs are a later phase.",
+      "vmNotice": "VM opens the daemon noVNC sandbox.",
+      "desktopNotice": "Desktop opens Collabora for shared Word, Excel and PowerPoint documents.",
+      "ready": "Ready"
+    },
+    "studio": {
+      "empty": "Focus a file in Files to bind Studio",
+      "offline": "offline · daemon files capability required",
+      "unsupported": "Unsupported file type for Studio",
+      "loading": "Loading file…",
+      "live": "live · daemon files",
+      "dirty": "unsaved edits",
+      "saving": "saving…",
+      "conflictTitle": "File changed on disk",
+      "conflictMessage": "Your local edits were kept. Choose which version to use.",
+      "reloadFromDisk": "Reload from disk",
+      "keepLocal": "Keep local",
+      "diffTitle": "Agent change",
+      "diffAccept": "Accept",
+      "diffRevert": "Revert",
+      "diffRefused": "Save or discard your edits before reviewing a diff",
+      "watcherDisconnected": "Live file updates disconnected",
+      "previewMarkdown": "Markdown preview",
+      "previewHtmlSource": "HTML source · scripts not executed",
+      "previewSource": "Source preview",
+      "browse": "Browse files",
+      "context": {
+        "tab": "Context",
+        "editorTab": "Editor",
+        "title": "Session context",
+        "noSession": "no session",
+        "observed": "{{count}} observed",
+        "files": "{{count}} files",
+        "folders": "{{count}} folders",
+        "bytes": "{{value}}",
+        "tokens": "{{value}} tokens",
+        "notice": "Shows files observed in model context (prompt attachments, tool/read files, inferred precontext). Exact per-file tokens need a tokenizer capability; OpenCode session totals remain authoritative.",
+        "loading": "Loading session context…",
+        "empty": "No context files observed yet.",
+        "exactUnavailable": "exact tokenizer missing",
+        "excluded": "excluded"
+      }
+    },
+    "voice": {
+      "mic": "Start voice input",
+      "ready": "Voice ready",
+      "listening": "Listening",
+      "stop": "Stop listening",
+      "conversationOn": "Conversation mode: on",
+      "conversationOff": "Conversation mode: off",
+      "conversationHint": "Hands-free: speak, send, hear the reply, listen again",
+      "paused": "Paused"
+    },
+    "settings": {
+      "section": "Cockpit & voice",
+      "daemonUrl": {
+        "label": "Daemon URL",
+        "description": "Trusted-network service for Files and cockpit capabilities."
+      },
+      "piperUrl": {
+        "label": "Piper URL",
+        "description": "Warm /synthesize worker. Blank falls back to platform speech."
+      },
+      "voiceEnabled": {
+        "label": "Spoken answers",
+        "description": "Speak a completed assistant turn once; cancelled and errored turns stay silent."
+      },
+      "voiceLanguage": {
+        "label": "Voice language",
+        "description": "BCP-47 tag used by speech input and output."
+      },
+      "voiceType": {
+        "label": "Voice",
+        "description": "Platform speech voice for spoken answers. Piper synthesis keeps its own voice.",
+        "title": "Choose a voice",
+        "systemDefault": "System default",
+        "unavailable": "No platform voices are available on this device."
+      },
+      "voiceRate": {
+        "label": "Speech speed",
+        "description": "Playback rate for platform speech. 1.0× is normal."
+      },
+      "voicePitch": {
+        "label": "Pitch",
+        "description": "Pitch multiplier for platform speech. 1.0 is the natural pitch."
+      },
+      "conversationMode": {
+        "label": "Conversation mode",
+        "description": "Hands-free chat: speak, send, hear the reply, listen again."
+      },
+      "displaySwitchMode": {
+        "label": "External display",
+        "description": "Switch the React Native surface to a presentation display only from the foreground.",
+        "ask": "Ask every time",
+        "off": "Off",
+        "alwaysWhenForeground": "Always when foreground"
+      },
+      "export": "Export config",
+      "reset": "Reset to repo default",
+      "trustNotice": "Overrides stay on this device. Do not bind Piper beyond loopback without a trusted-network decision.",
+      "conversationSilence": {
+        "label": "Silence before sending",
+        "description": "Wait this long after you stop talking before the turn is sent."
+      },
+      "conversationListen": {
+        "label": "Listen window after a reply",
+        "description": "How long the microphone stays open for your answer after the AI speaks."
+      },
+      "conversationBubble": {
+        "label": "Floating bubble",
+        "description": "Draggable bubble that reacts to your voice and to the AI's reply. Tap to pause, long-press to close."
+      },
+      "overlayPermission": {
+        "label": "Display over other apps",
+        "description": "Required for the bubble to float above the phone.",
+        "granted": "Granted",
+        "notGranted": "Not granted"
+      }
+    },
+    "display": {
+      "promptTitle": "Open on external display?",
+      "promptMessage": "This phone stays the controller. The same React Native surface moves to the presentation display.",
+      "switch": "Switch display",
+      "cancel": "Cancel",
+      "unavailable": "External display unavailable"
+    },
+    "library": {
+      "title": "Sessions",
+      "open": "Open session library",
+      "close": "Close session library",
+      "empty": "No sessions on this connection",
+      "emptyHint": "Open All sessions or use /new to start one.",
+      "browse": "All sessions",
+      "holdHint": "Hold to delete this session",
+      "loading": "Loading sessions…",
+      "noConnection": "No connection"
+    },
+    "review": {
+      "title": "Changes",
+      "chip": "Changes · {{count}}",
+      "chipEmpty": "Changes",
+      "summary": "{{changes}} changes · {{files}} files",
+      "empty": "No changes in this session",
+      "emptyHint": "Edits, writes and patches made by the agent appear here.",
+      "limitation": "Per-tool changes only — turn, uncommitted and branch groups need server diff support.",
+      "writeLimitation": "Full-file write; the previous content is not part of the tool input.",
+      "patchLimitation": "Unified patch shown as supplied by the tool.",
+      "unknownFile": "Unknown file",
+      "close": "Close changes"
+    },
+    "fork": {
+      "unsupportedTitle": "Fork unavailable",
+      "unsupportedMessage": "This server does not expose session forking.",
+      "failedTitle": "Fork failed",
+      "failedMessage": "The session could not be forked."
+    },
+    "todos": {
+      "chip": "Todos · {{done}}/{{total}}",
+      "title": "Todos"
+    },
+    "desktop": {
+      "live": "live",
+      "offline": "Collabora unavailable",
+      "loading": "Connecting to Collabora…",
+      "retry": "Retry",
+      "noConnection": "Connect to an OpenCode server to derive the office host.",
+      "noDocument": "No office document found in the WOPI manifest.",
+      "noEditor": "Collabora discovery has no document editor.",
+      "ready": "Ready"
+    },
+    "terminal": {
+      "live": "live",
+      "offline": "Terminal unavailable",
+      "loading": "Opening shell…",
+      "retry": "Retry",
+      "noConnection": "Connect to an OpenCode server to derive the daemon.",
+      "unavailable": "The daemon does not advertise a PTY terminal.",
+      "noRoot": "No daemon repo root is available yet."
+    },
+    "vm": {
+      "live": "live",
+      "offline": "noVNC unavailable",
+      "loading": "Starting desktop sandbox…",
+      "retry": "Retry",
+      "noConnection": "Connect to an OpenCode server to derive the desktop daemon.",
+      "seat": "seat {{seat}}",
+      "driverNone": "no driver",
+      "driverHuman": "you are driving",
+      "driverAi": "AI driving",
+      "humanPriority": "human input takes priority",
+      "noSandbox": "No desktop sandbox is running."
+    },
+    "conversation": {
+      "bubblePermissionTitle": "Allow the floating bubble",
+      "bubblePermissionMessage": "Conversation mode needs “Display over other apps” to float above the phone. Allow it in the system screen that just opened, then return to the app."
+    }
+  },
+  "localAi": {
+    "title": "Local AI",
+    "subtitle": "Runs on this phone. Prompts and context never leave the device.",
+    "status": {
+      "ready": "Ready",
+      "runtimeMissing": "Runtime missing",
+      "deviceUnknown": "Unknown device",
+      "compute": "Compute",
+      "computeValue": "CPU by default · GPU experimental · no NPU",
+      "model": "Selected model",
+      "noModel": "None",
+      "runtimeHint": "The LiteRT-LM runtime module is not in this build yet. Your choices are saved and will apply when it arrives.",
+      "modelReady": "Model ready",
+      "noModelInstalled": "No model installed"
+    },
+    "model": {
+      "section": "Models",
+      "recommended": "Recommended",
+      "needsRam": "Needs {{gb}} GB RAM",
+      "unknownDevice": "Device memory unknown",
+      "installed": "Installed",
+      "installedBytes": "{{size}} on disk"
+    },
+    "permissions": {
+      "section": "Context and access",
+      "workplaceContext": {
+        "label": "Workplace Context",
+        "description": "Instruction, memory and project files from the active connection."
+      },
+      "fullDeviceAccess": {
+        "label": "Full phone access",
+        "description": "Documents and media you pick from this device."
+      },
+      "connections": {
+        "label": "Connections",
+        "none": "No active connection"
+      }
+    },
+    "context": {
+      "title": "Session context",
+      "section": "Session context",
+      "session": "Session",
+      "noSession": "No OpenCode session selected",
+      "choose": "Choose session",
+      "chooseHint": "Pick the session whose files and transcript the local model should see.",
+      "filesLabel": "{{count}} files",
+      "budget": "About {{tokens}} tokens",
+      "excludedCount": "{{count}} excluded",
+      "clearExclusions": "Include all",
+      "notice": "Tap a file to preview it. Unticked files are left out of the prompt.",
+      "close": "Close",
+      "previewTitle": "Context file",
+      "previewLoading": "Loading the file…",
+      "previewEmpty": "This file is empty.",
+      "previewUnavailable": "Could not read this file through the daemon.",
+      "footnote": "Fetched from the workspace at inference time and kept on this device."
+    },
+    "footer": "Model catalog mirrors Google AI Edge Gallery; runtime built on LiteRT-LM.",
+    "runtime": {
+      "activeBackend": "Backend",
+      "storage": "Free storage",
+      "freeSpace": "{{size}} free",
+      "freeSpaceUnknown": "Unknown",
+      "actions": "Selected model",
+      "load": "Load model",
+      "loadHint": "Warms the engine so the first reply is fast.",
+      "openChat": "Open chat",
+      "openChatHint": "Conversations on this phone.",
+      "download": "Download",
+      "downloadHint": "{{size}} over Wi-Fi. Resumes if interrupted.",
+      "downloading": "Downloading",
+      "downloaded": "{{name}} downloaded",
+      "import": "Import model file",
+      "importHint": "Pick a .litertlm file you already have. No account needed.",
+      "imported": "{{name}} imported",
+      "delete": "Delete model",
+      "deleteConfirm": "Remove {{name}} from this phone?",
+      "deleteHint": "Frees the space used by the weights.",
+      "loadedOn": "Loaded on {{backend}}",
+      "backend": {
+        "gpu": "GPU (Adreno)",
+        "cpu": "CPU (fallback)"
+      },
+      "retryGpu": "Retry on GPU",
+      "retryGpuHint": "The GPU driver crashed last time. Try it again.",
+      "selfTest": "Test the model",
+      "selfTestHint": "Send a short prompt and show the reply.",
+      "selfTestPrompt": "Say hello in five words.",
+      "selfTestResult": "{{tokens}} tokens in {{seconds}} s",
+      "section": "Acceleration",
+      "useGpu": "Use GPU (experimental)",
+      "useGpuDescription": "Faster, but the Adreno driver can crash after loading. CPU is the safe default."
+    },
+    "chat": {
+      "title": "Local AI chat",
+      "placeholder": "Ask the model on this phone",
+      "empty": "Nothing yet. The conversation stays on this device.",
+      "loading": "Loading the model…",
+      "notInstalled": "This model is not on the phone yet. Download or import it first.",
+      "notLoaded": "Not loaded",
+      "failed": "Generation failed: {{message}}",
+      "tokens": "{{tokens}} tokens",
+      "systemInstruction": "You are a helpful assistant running entirely on the user's phone.",
+      "context": "context: {{files}} files · ~{{tokens}} tokens",
+      "contextUnavailable": "no workspace context",
+      "attachImage": "Attach an image",
+      "camera": "Camera",
+      "library": "Photo library",
+      "imageLabel": "Image",
+      "audioLabel": "Audio {{seconds}} s",
+      "microphoneDenied": "Microphone permission is denied.",
+      "steps": {
+        "cache": "Reading cached context…",
+        "search": "Searching…",
+        "merge": "Merging the two drafts…"
+      },
+      "drafts": {
+        "show": "Merge: both drafts",
+        "hide": "Merge: hide drafts",
+        "cache": "cache",
+        "search": "search",
+        "abstained": "(abstained)"
+      }
+    },
+    "conversations": {
+      "title": "Conversations",
+      "newChat": "New chat",
+      "empty": "No conversations yet",
+      "emptyHint": "Start one — it stays on this phone.",
+      "untitled": "Untitled chat",
+      "messages": "{{count}} messages",
+      "delete": "Delete conversation",
+      "deleteConfirm": "Delete this conversation? It stays deleted on this device.",
+      "now": "just now",
+      "minute": "{{count}} min ago",
+      "hour": "{{count}} h ago",
+      "day": "{{count}} d ago"
+    }
+  },
+  "rls": {
+    "signIn": {
+      "title": "Cockpit sign-in",
+      "heading": "Sign in to the cockpit",
+      "hint": "The same account opens OpenCode, Gitea and Collabora on this phone.",
+      "username": "username",
+      "password": "password",
+      "submit": "Sign in",
+      "failed": "Sign-in failed. Check the username and password.",
+      "noServer": "No cockpit server is configured. Add a connection first.",
+      "code": "6-digit code",
+      "autofillHint": "If autofill inserts a different username, delete that saved entry and type your cockpit username.",
+      "retryIn": "Try again in {{seconds}}s",
+      "errors": {
+        "invalid-credentials": "Invalid username or password.",
+        "invalid-code": "That code is not valid. Check the authenticator or PIN and try again.",
+        "disabled": "This account is disabled.",
+        "rate-limited": "Too many attempts. Try again in {{seconds}}s.",
+        "network": "Cannot reach the cockpit. Check WireGuard and the network.",
+        "server": "The cockpit had a problem. Try again shortly."
+      }
+    },
+    "gitea": {
+      "signIn": "Sign in to the cockpit to open the forge."
+    },
+    "totp": {
+      "title": "Two-factor authentication",
+      "heading": "Two-factor authentication",
+      "hint": "Add the secret to your authenticator app, then enter a code to enable it.",
+      "secret": "Secret",
+      "code": "6-digit code",
+      "enable": "Enable",
+      "disable": "Disable",
+      "password": "password",
+      "disableHint": "Enter your password and a current code (or a recovery code) to turn it off.",
+      "enabled": "Enabled",
+      "off": "Not enabled",
+      "failed": "That code is not valid; check your device time.",
+      "disabled": "Two-factor authentication is off.",
+      "enabledTitle": "Two-factor authentication is on",
+      "recoveryHint": "Store these recovery codes; each works once.",
+      "signIn": "Sign in again to manage two-factor authentication."
+    },
+    "idle": {
+      "title": "Signed out after 1 hour idle",
+      "body": "Your server kept working. Sign in to use the cockpit again.",
+      "skip": "Continue without the cockpit session"
+    }
+  }
+}

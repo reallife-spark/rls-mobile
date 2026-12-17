@@ -1,0 +1,5 @@
+v0.4.29 — Skills and @ mentions in the composer
+
+• Type @ in the composer to attach a skill, an agent or a file to the next message. Skills are grouped by this repo, the shared library and the built-ins; the manual-only skills are marked.
+• The menu reads the server's discovered skills for the current project, so repo skills and the shared library both appear without leaving the app.
+• A skill activated from another client now shows in the transcript as a Skill · name row; tap it to read the body.

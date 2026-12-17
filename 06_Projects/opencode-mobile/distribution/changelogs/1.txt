@@ -1,0 +1,7 @@
+v0.4.29 — RLS Mobile: first build of the personal lineage
+
+• New application ID com.reallifespark.opencode. This is a separate app from the upstream OpenCode Mobile build, so it installs alongside it and keeps its own data.
+• App identity is now RLS Mobile, with an rlspark:// deep-link scheme.
+• Crash reporting (Sentry) removed. The remaining anonymous usage analytics stay opt-in behind the first-launch consent prompt; no code, prompts or server addresses are ever sent.
+• Distribution moves to the self-hosted F-Droid repo and direct APK releases only. There is no Play Store build.
+• Everything the app does against your own opencode server is unchanged.

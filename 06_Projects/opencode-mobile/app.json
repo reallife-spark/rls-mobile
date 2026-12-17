@@ -1,0 +1,84 @@
+{
+  "expo": {
+    "name": "RLS Mobile",
+    "slug": "rls-mobile",
+    "version": "0.4.29",
+    "orientation": "default",
+    "scheme": "rlspark",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0F172A"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.reallifespark.opencode",
+      "buildNumber": "1",
+      "entitlements": {
+        "aps-environment": "production"
+      },
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "Use Face ID to unlock RLS Mobile and access your sessions securely.",
+        "NSSpeechRecognitionUsageDescription": "RLS Mobile uses speech recognition so you can dictate prompts to your AI coding agent hands-free.",
+        "NSMicrophoneUsageDescription": "RLS Mobile uses the microphone to capture your voice when using speech-to-text input.",
+        "NSPhotoLibraryUsageDescription": "RLS Mobile can attach images from your photo library to messages to your AI coding agent.",
+        "NSCameraUsageDescription": "RLS Mobile can capture images with your camera and attach them to messages to your AI coding agent.",
+        "NSLocalNetworkUsageDescription": "RLS Mobile uses your local network to connect to self-hosted opencode servers running on your LAN.",
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true,
+          "NSAllowsArbitraryLoadsInWebContent": false
+        },
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.reallifespark.opencode",
+      "versionCode": 1,
+      "usesCleartextTraffic": true,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0F172A"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      "./plugins/withKeyboardInsets",
+      "expo-secure-store",
+      "expo-local-authentication",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#ffffff",
+          "sounds": []
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "RLS Mobile can attach images from your photo library to messages to your AI coding agent.",
+          "cameraPermission": "RLS Mobile can capture images with your camera and attach them to messages to your AI coding agent.",
+          "microphonePermission": "RLS Mobile uses the microphone to capture your voice when using speech-to-text input."
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "RLS Mobile uses the microphone to capture your voice when using speech-to-text input.",
+          "speechRecognitionPermission": "RLS Mobile uses speech recognition so you can dictate prompts to your AI coding agent hands-free."
+        }
+      ],
+      "expo-localization"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
